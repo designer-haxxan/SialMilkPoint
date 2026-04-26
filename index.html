@@ -1,0 +1,2244 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دودھ شاپ منیجر</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', 'Urdu Typesetting', serif; background: #eef2f7; color: #222; font-size: 16px; direction: rtl; }
+        input, select, button, textarea { font-family: inherit; }
+        input[type="number"], input[type="date"] { direction: ltr; text-align: right; }
+
+        /* ── Header ── */
+        .header {
+            background: linear-gradient(135deg, #1565C0, #1976D2);
+            color: white; padding: 12px 16px;
+            display: flex; align-items: center; justify-content: space-between;
+            position: sticky; top: 0; z-index: 100;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.25);
+        }
+        .header-left { display: flex; align-items: center; gap: 10px; }
+        .header-logo { font-size: 2rem; }
+        .header h1 { font-size: 1rem; font-weight: 800; line-height: 1.2; }
+        .header .sub { font-size: 0.72rem; opacity: 0.82; }
+        input[type="date"].date-input {
+            background: rgba(255,255,255,0.18); border: 1.5px solid rgba(255,255,255,0.4);
+            color: white; border-radius: 8px; padding: 7px 10px;
+            font-size: 0.82rem; cursor: pointer; -webkit-appearance: none;
+        }
+        input[type="date"].date-input::-webkit-calendar-picker-indicator { filter: invert(1); }
+
+        /* ── Tabs ── */
+        .tab-nav {
+            display: flex; background: white;
+            border-bottom: 2px solid #dde3ee;
+            overflow-x: auto; -webkit-overflow-scrolling: touch;
+            position: sticky; top: 64px; z-index: 99;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+        }
+        .tab-nav::-webkit-scrollbar { display: none; }
+        .tab-btn {
+            flex: 1; min-width: 64px; padding: 9px 6px;
+            border: none; background: none; font-size: 0.7rem;
+            color: #777; cursor: pointer;
+            display: flex; flex-direction: column; align-items: center; gap: 2px;
+            border-bottom: 3px solid transparent;
+            transition: color 0.2s, border-color 0.2s; white-space: nowrap;
+        }
+        .tab-btn .tab-icon { font-size: 1.25rem; }
+        .tab-btn.active { color: #1565C0; border-bottom-color: #1565C0; font-weight: 700; }
+
+        /* ── Content ── */
+        .content { padding: 12px; max-width: 640px; margin: 0 auto; padding-bottom: 24px; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+
+        /* ── Cards ── */
+        .card {
+            background: white; border-radius: 14px; padding: 16px;
+            margin-bottom: 12px; box-shadow: 0 1px 5px rgba(0,0,0,0.07);
+        }
+        .card-title {
+            font-size: 0.88rem; font-weight: 800; color: #1565C0;
+            margin-bottom: 13px; padding-bottom: 9px;
+            border-bottom: 2px solid #e8f0fe;
+            display: flex; align-items: center; gap: 6px;
+        }
+
+        /* ── Summary grid ── */
+        .summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+        .sum-card {
+            background: white; border-radius: 14px; padding: 14px 12px;
+            text-align: center; box-shadow: 0 1px 5px rgba(0,0,0,0.07);
+            border-top: 4px solid #1565C0;
+        }
+        .sum-card.green { border-top-color: #2e7d32; }
+        .sum-card.red   { border-top-color: #c62828; }
+        .sum-card.orange{ border-top-color: #e65100; }
+        .sum-card .val  { font-size: 1.45rem; font-weight: 800; color: #1565C0; }
+        .sum-card.green .val { color: #2e7d32; }
+        .sum-card.red   .val { color: #c62828; }
+        .sum-card.orange .val{ color: #e65100; }
+        .sum-card .lbl  { font-size: 0.72rem; color: #666; margin-top: 3px; }
+
+        /* ── Forms ── */
+        .form-row { display: grid; gap: 8px; margin-bottom: 10px; }
+        .form-row.c2 { grid-template-columns: 1fr 1fr; }
+        .form-row.c3 { grid-template-columns: 1fr 1fr 1fr; }
+        .form-row.c4 { grid-template-columns: 1fr 1fr 1fr 1fr; }
+        .fg label { display: block; font-size: 0.72rem; color: #555; font-weight: 600; margin-bottom: 4px; }
+        .fg input, .fg select, .fg textarea {
+            width: 100%; border: 1.5px solid #d0d7e4;
+            border-radius: 9px; padding: 9px 11px;
+            font-size: 0.9rem; background: white; transition: border-color 0.2s;
+        }
+        .fg input:focus, .fg select:focus { outline: none; border-color: #1565C0; }
+        .fg input[readonly] { background: #f0f4fc; color: #1565C0; font-weight: 700; }
+        .auto-badge {
+            font-size: 0.62rem; background: #e8f0fe; color: #1565C0;
+            padding: 1px 5px; border-radius: 4px; margin-left: 4px; font-weight: 700;
+        }
+
+        /* ── Buttons ── */
+        .btn {
+            padding: 10px 16px; border: none; border-radius: 9px;
+            font-size: 0.88rem; font-weight: 700; cursor: pointer;
+            transition: opacity 0.15s, transform 0.1s;
+        }
+        .btn:active { transform: scale(0.97); }
+        .btn-primary  { background: #1565C0; color: white; }
+        .btn-success  { background: #2e7d32; color: white; }
+        .btn-danger   { background: #c62828; color: white; }
+        .btn-secondary{ background: #e2e8f0; color: #333; }
+        .btn-sm { padding: 6px 11px; font-size: 0.78rem; }
+        .btn-block { width: 100%; display: block; }
+        .btn-xs { padding: 3px 8px; font-size: 0.72rem; border-radius: 6px; }
+
+        /* ── Entry cards ── */
+        .entry-item {
+            background: #f8fafd; border: 1.5px solid #e2eaf5;
+            border-radius: 11px; padding: 12px; margin-bottom: 8px; position: relative;
+        }
+        .entry-title { font-weight: 800; color: #1565C0; font-size: 0.95rem; padding-right: 28px; }
+        .chips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-top: 8px; }
+        .chip {
+            background: white; border: 1px solid #e2e8f0; border-radius: 7px;
+            padding: 4px 7px; text-align: center;
+        }
+        .chip-lbl { font-size: 0.65rem; color: #888; display: block; }
+        .chip-val { font-size: 0.82rem; font-weight: 700; color: #222; }
+        .chip.green { background: #e8f5e9; border-color: #a5d6a7; }
+        .chip.green .chip-val { color: #2e7d32; }
+        .del-btn {
+            position: absolute; top: 8px; right: 8px;
+            background: #ffebee; color: #c62828; border: none;
+            border-radius: 50%; width: 26px; height: 26px;
+            font-size: 15px; cursor: pointer; display: flex;
+            align-items: center; justify-content: center; font-weight: 700;
+        }
+
+        /* ── Divider ── */
+        .divider {
+            font-size: 0.7rem; color: #999; text-transform: uppercase;
+            letter-spacing: 0.6px; margin: 14px 0 9px;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .divider::before { content: ''; flex: 1; height: 1px; background: #e2e8f0; }
+        .divider::after { content: ''; flex: 1; height: 1px; background: #e2e8f0; }
+
+        /* ── Report rows ── */
+        .rrow {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 8px 0; border-bottom: 1px solid #f0f0f0; font-size: 0.88rem;
+        }
+        .rrow:last-child { border-bottom: none; }
+        .rrow .rl { color: #555; }
+        .rrow .rv { font-weight: 700; color: #222; }
+        .rrow.total-row { font-weight: 800; font-size: 0.95rem; padding-top: 10px; border-top: 2px solid #e2e8f0; border-bottom: none; margin-top: 4px; }
+        .rrow.profit-row .rv { color: #2e7d32; font-size: 1.1rem; }
+        .rrow.loss-row   .rv { color: #c62828; font-size: 1.1rem; }
+
+        /* ── Alerts ── */
+        .alert { padding: 10px 13px; border-radius: 9px; font-size: 0.83rem; margin-bottom: 10px; }
+        .alert-info    { background: #e8f0fe; color: #1565C0; border-left: 4px solid #1565C0; }
+        .alert-success { background: #e8f5e9; color: #2e7d32; border-left: 4px solid #2e7d32; }
+        .alert-warn    { background: #fff8e1; color: #e65100; border-left: 4px solid #ff9800; }
+
+        /* ── Table ── */
+        .dt { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+        .dt th { background: #e8f0fe; padding: 7px 5px; text-align: left; color: #1565C0; font-weight: 700; }
+        .dt td { padding: 6px 5px; border-bottom: 1px solid #f2f2f2; }
+        .dt .tr-total td { font-weight: 800; background: #e8f0fe; color: #1565C0; }
+
+        /* ── Checkbox ── */
+        .chk-label {
+            display: flex; align-items: center; gap: 8px;
+            font-size: 0.88rem; cursor: pointer; padding: 7px 0;
+        }
+        input[type="checkbox"] { width: 18px; height: 18px; accent-color: #1565C0; cursor: pointer; }
+
+        /* ── History ── */
+        .hist-card {
+            background: white; border-radius: 10px; padding: 12px 14px; margin-bottom: 8px;
+            display: flex; justify-content: space-between; align-items: center;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.07); cursor: pointer; transition: background 0.15s;
+        }
+        .hist-card:hover { background: #f0f4fb; }
+
+        /* ── Utilities ── */
+        .mt-8  { margin-top: 8px; }
+        .mt-12 { margin-top: 12px; }
+        .flex  { display: flex; }
+        .fxbt  { display: flex; justify-content: space-between; align-items: center; }
+        .gap8  { gap: 8px; }
+        .tg    { color: #2e7d32; }
+        .tr    { color: #c62828; }
+        .tb    { color: #1565C0; }
+        .bold  { font-weight: 700; }
+
+        /* ── Register Print Layout ── */
+        .ph-page {
+            background: white; padding: 10px 12px; direction: rtl;
+            font-family: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', serif;
+        }
+        .ph-header {
+            display: flex; align-items: center; justify-content: center; gap: 14px;
+            border-bottom: 3px solid #000; padding-bottom: 8px; margin-bottom: 8px; text-align: center;
+        }
+        .ph-logo { font-size: 3rem; line-height: 1; }
+        .ph-shopname { font-size: 1.45rem; font-weight: 900; letter-spacing: 1px; font-family: 'Segoe UI', Arial, sans-serif; }
+        .ph-contact  { font-size: 0.92rem; font-family: 'Segoe UI', Arial, sans-serif; margin-top: 2px; }
+        .ph-owner    { font-size: 1.05rem; font-weight: 900; font-family: 'Segoe UI', Arial, sans-serif; }
+        .ph-meta { display: flex; justify-content: space-between; padding: 4px 2px; font-size: 0.85rem; border-bottom: 1px solid #999; margin-bottom: 4px; }
+        .ph-table { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 0.82rem; }
+        .ph-table th, .ph-table td { border: 1px solid #000; padding: 4px 5px; text-align: center; }
+        .ph-table th { background: #f0f0f0; font-weight: 800; font-size: 0.78rem; }
+        .ph-table td.exp-lbl { font-weight: 800; text-align: right; padding-right: 7px; background: #fafafa; font-size: 0.9rem; }
+        .ph-table td.exp-val { font-weight: 700; }
+        .ph-table tr.ph-tot td { background: #e8e8e8; font-weight: 800; border-top: 2px solid #000; }
+        .ph-summary {
+            margin-top: 8px; border-top: 2px solid #000; padding-top: 7px;
+            display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.85rem;
+        }
+        .ph-summary span { white-space: nowrap; }
+        .ph-profit { font-size: 1rem; font-weight: 900; margin-top: 4px; width: 100%; text-align: center; border-top: 1px dashed #999; padding-top: 5px; }
+
+        /* ── Print Media ── */
+        @media print {
+            .tab-nav, .header, .no-print, .del-btn { display: none !important; }
+            .tab-content { display: block !important; }
+            body { background: white; font-size: 12px; }
+            .content { padding: 0; max-width: 100%; }
+            .card { display: none !important; }
+            .ph-page { padding: 4px; }
+            .ph-shopname { font-size: 1.3rem; }
+        }
+
+        /* ── Responsive ── */
+        @media (max-width: 600px) {
+            /* Header */
+            .header { padding: 9px 12px; }
+            .header h1 { font-size: 0.88rem; }
+            .header-logo { font-size: 1.6rem; }
+            .header .sub { display: none; }
+            input[type="date"].date-input { padding: 6px 8px; font-size: 0.76rem; }
+
+            /* Tabs */
+            .tab-nav { top: 50px; }
+            .tab-btn { min-width: 54px; padding: 7px 3px; font-size: 0.62rem; }
+            .tab-btn .tab-icon { font-size: 1.05rem; }
+
+            /* Layout */
+            .content { padding: 8px; padding-bottom: 20px; }
+            .card { padding: 12px 11px; border-radius: 11px; margin-bottom: 9px; }
+            .card-title { font-size: 0.82rem; }
+
+            /* Summary */
+            .summary-grid { gap: 7px; }
+            .sum-card { padding: 10px 8px; }
+            .sum-card .val { font-size: 1.15rem; }
+            .sum-card .lbl { font-size: 0.65rem; }
+
+            /* Form grids */
+            .form-row.c3 { grid-template-columns: 1fr 1fr; }
+            .form-row.c4 { grid-template-columns: 1fr 1fr; }
+
+            /* Inputs */
+            .fg input, .fg select, .fg textarea { padding: 8px 9px; font-size: 0.85rem; }
+            .fg label { font-size: 0.68rem; }
+
+            /* Chips */
+            .chips { grid-template-columns: 1fr 1fr 1fr; }
+            .chip { padding: 3px 5px; }
+            .chip-val { font-size: 0.76rem; }
+
+            /* Buttons */
+            .btn { padding: 9px 13px; font-size: 0.84rem; }
+            .btn-sm { padding: 6px 9px; font-size: 0.74rem; }
+
+            /* Row labels */
+            .rrow { font-size: 0.82rem; padding: 7px 0; }
+            .rrow.total-row { font-size: 0.88rem; }
+
+            /* Tables */
+            .dt { font-size: 0.72rem; }
+            .dt th, .dt td { padding: 5px 3px; }
+            .ledger-table { font-size: 0.7rem; }
+            .ledger-table th, .ledger-table td { padding: 4px 3px; }
+            .balance-box { font-size: 0.76rem; padding: 9px 12px; }
+
+            /* Subshop rows */
+            .ss-stock-row { font-size: 0.82rem; }
+
+            /* History */
+            .hist-card { padding: 9px 10px; font-size: 0.82rem; }
+
+            /* Entry items */
+            .entry-title { font-size: 0.88rem; }
+        }
+
+        @media (max-width: 420px) {
+            /* Stack 2-col forms on very small screens */
+            .form-row.c2 { grid-template-columns: 1fr; }
+            .form-row.c3 { grid-template-columns: 1fr; }
+            .form-row.c4 { grid-template-columns: 1fr 1fr; }
+
+            .header h1 { font-size: 0.8rem; }
+            .tab-btn { min-width: 48px; font-size: 0.58rem; }
+            .tab-btn .tab-icon { font-size: 0.95rem; }
+
+            .sum-card .val { font-size: 1rem; }
+            .chips { grid-template-columns: 1fr 1fr; }
+
+            /* CS row stacks */
+            .cs-row { grid-template-columns: 1fr 1fr; }
+            .cs-row .cs-del { grid-column: span 2; justify-self: end; }
+        }
+
+        /* ── Management list items (suppliers / customers) ── */
+        .mgmt-item {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 10px 12px; background: #f8fafd;
+            border: 1.5px solid #e2eaf5; border-radius: 10px; margin-bottom: 7px;
+        }
+        .mgmt-item-info { flex: 1; }
+        .mgmt-item-name { font-weight: 800; font-size: 0.9rem; color: #1565C0; }
+        .mgmt-item-sub  { font-size: 0.72rem; color: #888; margin-top: 2px; }
+        .mgmt-item-actions { display: flex; gap: 6px; }
+        .badge-retail   { background: #e8f5e9; color: #2e7d32; padding: 2px 7px; border-radius: 5px; font-size: 0.68rem; font-weight: 700; }
+        .badge-subshop  { background: #fff3e0; color: #e65100; padding: 2px 7px; border-radius: 5px; font-size: 0.68rem; font-weight: 700; }
+
+        /* ── Customer sale row ── */
+        .cs-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr 28px;
+            gap: 5px; align-items: end; margin-bottom: 7px;
+        }
+        .cs-row .fg label { font-size: 0.65rem; }
+        @media (max-width: 480px) {
+            .cs-row { grid-template-columns: 1fr 1fr; }
+            .cs-row .cs-del { grid-column: span 2; justify-self: end; }
+        }
+
+        /* ── Ledger table ── */
+        .ledger-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; margin-top: 8px; }
+        .ledger-table th { background: #e8f0fe; padding: 6px 5px; color: #1565C0; font-weight: 700; border: 1px solid #c5d5f0; text-align: center; }
+        .ledger-table td { padding: 5px; border: 1px solid #eee; text-align: center; }
+        .ledger-table tr.ldr-payment td { background: #e8f5e9; color: #2e7d32; font-weight: 700; }
+        .ledger-table tr.ldr-delivery td { background: #fff8e1; }
+        .ledger-table tfoot td { font-weight: 800; background: #f5f5f5; border-top: 2px solid #999; }
+        .balance-box {
+            background: #e8f0fe; border-radius: 10px; padding: 12px 16px;
+            display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+            font-size: 0.85rem; margin-bottom: 10px;
+        }
+        .balance-box span { white-space: nowrap; }
+        .balance-box .bval { font-weight: 800; color: #1565C0; }
+        .balance-box .bval.red { color: #c62828; }
+
+        /* ── Subshop record card ── */
+        .ss-stock-row { display: flex; justify-content: space-between; align-items: center; padding: 7px 0; border-bottom: 1px solid #f0f0f0; font-size: 0.88rem; }
+        .ss-stock-row:last-child { border-bottom: none; }
+    </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════ HEADER ══ -->
+<div class="header">
+    <div class="header-left">
+        <div class="header-logo">🥛</div>
+        <div>
+            <div id="hShopName" class="header h1">سیال ملک سپلائی پوائنٹ</div>
+            <div class="sub">روزانہ انتظام سسٹم</div>
+        </div>
+    </div>
+    <input type="date" id="currentDate" class="date-input" title="تاریخ منتخب کریں">
+</div>
+
+<!-- ════════════════════════════════════════════ TABS ══ -->
+<div class="tab-nav">
+    <button class="tab-btn active"   onclick="switchTab('dashboard')"><span class="tab-icon">📊</span>ڈیش بورڈ</button>
+    <button class="tab-btn"          onclick="switchTab('inward')"   ><span class="tab-icon">🚛</span>آمد</button>
+    <button class="tab-btn"          onclick="switchTab('sales')"    ><span class="tab-icon">🛒</span>فروخت</button>
+    <button class="tab-btn"          onclick="switchTab('expenses')" ><span class="tab-icon">💸</span>اخراجات</button>
+    <button class="tab-btn"          onclick="switchTab('report')"   ><span class="tab-icon">📋</span>رپورٹ</button>
+    <button class="tab-btn"          onclick="switchTab('history')"  ><span class="tab-icon">🗓️</span>تاریخ</button>
+    <button class="tab-btn"          onclick="switchTab('settings')" ><span class="tab-icon">⚙️</span>ترتیبات</button>
+    <button class="tab-btn"          onclick="switchTab('suppliers')"><span class="tab-icon">🏭</span>سپلائرز</button>
+    <button class="tab-btn"          onclick="switchTab('customers')"><span class="tab-icon">👥</span>گاہک</button>
+    <button class="tab-btn"          onclick="switchTab('subshops')" ><span class="tab-icon">🏪</span>ذیلی دکانیں</button>
+</div>
+
+<div class="content">
+
+<!-- ══════════════════════════════════════ DASHBOARD TAB ══ -->
+<div id="tab-dashboard" class="tab-content active">
+    <div class="summary-grid">
+        <div class="sum-card">
+            <div class="val" id="d-stock">0 L</div>
+            <div class="lbl">🥛 بقایا دودھ</div>
+        </div>
+        <div class="sum-card green">
+            <div class="val" id="d-income">₨0</div>
+            <div class="lbl">💰 کل آمدنی</div>
+        </div>
+        <div class="sum-card orange">
+            <div class="val" id="d-expense">₨0</div>
+            <div class="lbl">💸 کل اخراجات</div>
+        </div>
+        <div class="sum-card green" id="d-profit-card">
+            <div class="val" id="d-profit">₨0</div>
+            <div class="lbl" id="d-profit-lbl">📈 خالص منافع</div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-title">🥛 دودھ کا خلاصہ</div>
+        <div class="rrow"><span class="rl">ابتدائی ذخیرہ</span><span class="rv" id="d-opening">0 L</span></div>
+        <div class="rrow"><span class="rl">دودھ آیا</span><span class="rv" id="d-received">0 L</span></div>
+        <div class="rrow"><span class="rl">دودھ فروخت</span><span class="rv" id="d-sold">0 L</span></div>
+        <div class="rrow"><span class="rl">دہی فروخت</span><span class="rv" id="d-curd">0 kg</span></div>
+        <div class="rrow total-row"><span class="rl">بقایا ذخیرہ</span><span class="rv tb" id="d-closing">0 L</span></div>
+    </div>
+
+    <div class="card">
+        <div class="fxbt" style="margin-bottom:12px;">
+            <div style="font-size:0.88rem;font-weight:800;color:#1565C0;">⚙️ قیمت کی ترتیبات</div>
+            <button class="btn btn-secondary btn-sm" onclick="switchTab('settings')">ترتیبات تبدیل کریں</button>
+        </div>
+        <div class="rrow"><span class="rl">دکان کا نام</span><span class="rv" id="d-sname">—</span></div>
+        <div class="rrow"><span class="rl">TS معیار</span><span class="rv" id="d-tsstd">13</span></div>
+        <div class="rrow"><span class="rl">بنیادی قیمت فی لیٹر</span><span class="rv" id="d-bprice">₨150</span></div>
+    </div>
+</div>
+
+<!-- ════════════════════════════════════════ INWARD TAB ══ -->
+<div id="tab-inward" class="tab-content">
+    <div class="card">
+        <div class="card-title">⚙️ روزانہ قیمت کی ترتیبات</div>
+        <div class="form-row c3">
+            <div class="fg">
+                <label>TS معیار</label>
+                <input type="number" id="tsStandard" value="13" step="0.1" oninput="saveSettings()">
+            </div>
+            <div class="fg">
+                <label>بنیادی قیمت (₨/L)</label>
+                <input type="number" id="basePrice" value="150" step="1" oninput="saveSettings()">
+            </div>
+            <div class="fg">
+                <label>ابتدائی ذخیرہ (لیٹر)</label>
+                <input type="number" id="openingStock" value="" placeholder="0" step="0.1" oninput="saveDayData()">
+            </div>
+        </div>
+        <div class="alert alert-info" style="margin:0;font-size:0.75rem;">
+            <strong>رچمنڈ فارمولا:</strong> TS% = 1.22×چکنائی% + 0.25×LR + 0.72 &nbsp;|&nbsp; 13TS لیٹر = مقدار × TS ÷ 13 &nbsp;|&nbsp; کل ₨ = 13TS لیٹر × بنیادی قیمت
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-title">➕ دودھ کا اندراج</div>
+        <div class="form-row c2">
+            <div class="fg">
+                <label>سپلائر منتخب کریں</label>
+                <select id="supplierName" onchange="applySupplierBasePrice()">
+                    <option value="">-- سپلائر منتخب کریں --</option>
+                </select>
+            </div>
+            <div class="fg">
+                <label>مقدار (لیٹر)</label>
+                <input type="number" id="milkQty" placeholder="0.0" step="0.1" oninput="autoCalc()">
+            </div>
+        </div>
+        <div class="form-row c2">
+            <div class="fg">
+                <label>چکنائی %</label>
+                <input type="number" id="fatPct" placeholder="مثلاً 4.0" step="0.1" oninput="autoCalc()">
+            </div>
+            <div class="fg">
+                <label>LR (لیکٹومیٹر ریڈنگ)</label>
+                <input type="number" id="lrValue" placeholder="مثلاً 27" step="0.1" oninput="autoCalc()">
+            </div>
+        </div>
+        <div class="form-row c4">
+            <div class="fg">
+                <label>TS% <span class="auto-badge">خودکار</span></label>
+                <input type="number" id="tsCalc" readonly placeholder="0.00">
+            </div>
+            <div class="fg">
+                <label>SNF% <span class="auto-badge">خودکار</span></label>
+                <input type="number" id="snfCalc" readonly placeholder="0.00">
+            </div>
+            <div class="fg">
+                <label>13TS لیٹر <span class="auto-badge">خودکار</span></label>
+                <input type="number" id="adjLiters" readonly placeholder="0.00">
+            </div>
+            <div class="fg">
+                <label>کل ₨ <span class="auto-badge">خودکار</span></label>
+                <input type="number" id="totalAmount" readonly placeholder="0.00">
+            </div>
+        </div>
+        <button class="btn btn-primary btn-block" onclick="addMilkEntry()">✚ اندراج کریں</button>
+    </div>
+
+    <div class="card">
+        <div class="card-title">📋 آج کی دودھ آمد</div>
+        <div id="milkEntriesList">
+            <div class="alert alert-info">ابھی کوئی اندراج نہیں۔ اوپر سپلائر سے دودھ شامل کریں۔</div>
+        </div>
+        <div id="milkEntriesTotal" style="display:none;">
+            <div class="rrow">
+                <span class="rl">کل اصل لیٹر</span>
+                <span class="rv tb" id="totalMilkQty">0 L</span>
+            </div>
+            <div class="rrow">
+                <span class="rl">کل 13TS لیٹر</span>
+                <span class="rv" style="color:#1565C0;font-weight:800;" id="totalAdjLiters">0 L</span>
+            </div>
+            <div class="rrow total-row">
+                <span class="rl">سپلائرز کی کل ادائیگی</span>
+                <span class="rv tr" id="totalSupplierPay">₨0</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ══════════════════════════════════════════ SALES TAB ══ -->
+<div id="tab-sales" class="tab-content">
+    <div class="card">
+        <div class="card-title">🥛 گاہک وار دودھ فروخت</div>
+        <div id="customerSalesList"></div>
+        <button class="btn btn-secondary btn-sm mt-8" onclick="addCustomerSaleRow()">+ گاہک شامل کریں</button>
+        <div class="rrow total-row mt-8">
+            <span class="rl">کل دودھ فروخت</span>
+            <span class="rv tb" id="totalMilkSoldDisp">0 L</span>
+        </div>
+        <div class="rrow">
+            <span class="rl">دودھ کی کل آمدنی</span>
+            <span class="rv tg" id="milkSaleAmt">₨0</span>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-title">🍦 دہی کی فروخت</div>
+        <div class="form-row c3">
+            <div class="fg">
+                <label>مقدار (کلو)</label>
+                <input type="number" id="curdQty" placeholder="0.0" step="0.1" oninput="calcSales();saveDayData()">
+            </div>
+            <div class="fg">
+                <label>پیکٹ / پیس</label>
+                <input type="number" id="curdPieces" placeholder="0" step="1" oninput="saveDayData()">
+            </div>
+            <div class="fg">
+                <label>قیمت (₨/کلو)</label>
+                <input type="number" id="curdPrice" placeholder="0" step="1" oninput="calcSales();saveDayData()">
+            </div>
+        </div>
+        <div class="fg">
+            <label>دہی کی آمدنی <span class="auto-badge">خودکار</span></label>
+            <input type="number" id="curdSaleAmt" readonly placeholder="0.00">
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-title">🛒 دیگر فروخت (اختیاری)</div>
+        <div id="otherSalesList"></div>
+        <button class="btn btn-secondary btn-sm mt-8" onclick="addOtherSaleRow()">+ چیز شامل کریں</button>
+        <div class="rrow total-row mt-8">
+            <span class="rl">کل فروخت کی آمدنی</span>
+            <span class="rv tg" id="totalSalesAmt">₨0</span>
+        </div>
+    </div>
+</div>
+
+<!-- ════════════════════════════════════════ EXPENSES TAB ══ -->
+<div id="tab-expenses" class="tab-content">
+    <div class="card">
+        <div class="card-title">💸 روزانہ اخراجات</div>
+
+        <div class="divider">مین شاپ اخراجات <span style="font-size:0.75rem;color:#e65100;">(منافع مین شاپ سے)</span></div>
+        <div class="form-row c2">
+            <div class="fg">
+                <label>👷 تنخواہ</label>
+                <input type="number" id="expSalaries" placeholder="1600" oninput="calcExpenses();saveDayData()">
+            </div>
+            <div class="fg">
+                <label>⛽ پٹرول</label>
+                <input type="number" id="expPetrol" placeholder="800" oninput="calcExpenses();saveDayData()">
+            </div>
+        </div>
+
+        <div class="divider">ذیلی دکان اخراجات <span style="font-size:0.75rem;color:#1565c0;">(منافع ذیلی دکان سے)</span></div>
+        <div class="form-row c2">
+            <div class="fg">
+                <label>🏠 کرایہ</label>
+                <input type="number" id="expRent" placeholder="4600" oninput="calcExpenses();saveDayData()">
+            </div>
+            <div class="fg">
+                <label>⚡ بجلی</label>
+                <input type="number" id="expElectricity" placeholder="1500" oninput="calcExpenses();saveDayData()">
+            </div>
+        </div>
+        <div class="form-row c2">
+            <div class="fg">
+                <label>🛍️ شاپر / تھیلے</label>
+                <input type="number" id="expBags" placeholder="1400" oninput="calcExpenses();saveDayData()">
+            </div>
+            <div class="fg">
+                <label>🔥 گیس بل</label>
+                <input type="number" id="expGas" placeholder="1000" oninput="calcExpenses();saveDayData()">
+            </div>
+        </div>
+        <div class="form-row c2">
+            <div class="fg">
+                <label>💰 کمیٹی</label>
+                <input type="number" id="expCommittee" placeholder="5200" oninput="calcExpenses();saveDayData()">
+            </div>
+            <div class="fg">
+                <label>🏢 کمپنی ادائیگی</label>
+                <input type="number" id="expCompany" placeholder="0" oninput="calcExpenses();saveDayData()">
+            </div>
+        </div>
+
+        <div class="divider">جھنگ لین دین</div>
+        <div class="form-row c2">
+            <div class="fg">
+                <label>📤 جھنگ بھیجا</label>
+                <input type="number" id="expJhangOut" placeholder="0" oninput="calcExpenses();saveDayData()">
+            </div>
+            <div class="fg">
+                <label>📥 جھنگ سے آیا <span class="auto-badge" style="background:#e8f5e9;color:#2e7d32;">آمدنی</span></label>
+                <input type="number" id="incJhangIn" placeholder="0" oninput="calcExpenses();saveDayData()">
+            </div>
+        </div>
+
+        <div class="divider">مرمت</div>
+        <label class="chk-label">
+            <input type="checkbox" id="repairCheck" onchange="toggleRepair();saveDayData()">
+            آج مرمت ہوئی؟
+        </label>
+        <div id="repairSection" style="display:none;">
+            <div class="form-row c2 mt-8">
+                <div class="fg">
+                    <label>🔧 مرمت خرچ (₨)</label>
+                    <input type="number" id="expRepair" placeholder="0" oninput="calcExpenses();saveDayData()">
+                </div>
+                <div class="fg">
+                    <label>تفصیل</label>
+                    <input type="text" id="repairDesc" placeholder="کیا مرمت ہوئی؟" oninput="saveDayData()" dir="auto">
+                </div>
+            </div>
+        </div>
+
+        <div class="divider">دیگر اخراجات</div>
+        <div id="otherExpList"></div>
+        <button class="btn btn-secondary btn-sm mt-8" onclick="addOtherExpRow()">+ خرچ شامل کریں</button>
+
+        <div class="rrow total-row mt-8">
+            <span class="rl">کل اخراجات (سپلائر کے علاوہ)</span>
+            <span class="rv tr" id="totalShopExp">₨0</span>
+        </div>
+        <div class="rrow">
+            <span class="rl tg">جھنگ سے آمدنی</span>
+            <span class="rv tg" id="jhangInDisplay">₨0</span>
+        </div>
+    </div>
+</div>
+
+<!-- ══════════════════════════════════════════ REPORT TAB ══ -->
+<div id="tab-report" class="tab-content">
+    <div id="reportContent"></div>
+    <div class="no-print" style="margin-top:10px;">
+        <button class="btn btn-primary btn-block" onclick="window.print()">🖨️ پرنٹ / PDF محفوظ کریں</button>
+    </div>
+</div>
+
+<!-- ══════════════════════════════════════════ HISTORY TAB ══ -->
+<div id="tab-history" class="tab-content">
+    <div class="card">
+        <div class="card-title">🗓️ گزشتہ دن کی رپورٹ</div>
+        <div class="fg">
+            <label>تاریخ منتخب کریں</label>
+            <input type="date" id="historyDate" onchange="loadHistoryReport()">
+        </div>
+    </div>
+    <div id="historyReport"></div>
+    <div class="card">
+        <div class="card-title">📅 محفوظ ریکارڈ</div>
+        <div id="historyList"><div class="alert alert-info">ابھی کوئی ریکارڈ نہیں۔</div></div>
+    </div>
+</div>
+
+<!-- ═════════════════════════════════════════ SETTINGS TAB ══ -->
+<div id="tab-settings" class="tab-content">
+    <div class="card">
+        <div class="card-title">🏪 دکان کی معلومات</div>
+        <div class="fg">
+            <label>دکان کا نام</label>
+            <input type="text" id="settShopName" placeholder="دکان کا نام درج کریں" oninput="saveSettingsForm()" dir="auto">
+        </div>
+        <div class="fg mt-8">
+            <label>مالک کا نام</label>
+            <input type="text" id="settOwnerName" placeholder="مالک کا نام درج کریں" oninput="saveSettingsForm()" dir="auto">
+        </div>
+        <div class="fg mt-8">
+            <label>رابطہ نمبر</label>
+            <input type="text" id="settContact" placeholder="مثلاً 0346-4861852" oninput="saveSettingsForm()">
+        </div>
+    </div>
+    <div class="card">
+        <div class="card-title">⚙️ ڈیفالٹ قیمت</div>
+        <div class="form-row c2">
+            <div class="fg">
+                <label>ڈیفالٹ TS معیار</label>
+                <input type="number" id="settTsStd" value="13" step="0.1" oninput="saveSettingsForm()">
+            </div>
+            <div class="fg">
+                <label>ڈیفالٹ بنیادی قیمت (₨/L)</label>
+                <input type="number" id="settBasePrice" value="150" oninput="saveSettingsForm()">
+            </div>
+        </div>
+        <div class="alert alert-info" style="margin:0;font-size:0.78rem;">
+            <strong>رچمنڈ فارمولا:</strong><br>
+            TS% = 1.22 × چکنائی% + 0.25 × LR + 0.72<br>
+            13TS لیٹر = اصل لیٹر × TS% ÷ TS معیار<br>
+            کل ₨ = 13TS لیٹر × بنیادی قیمت
+        </div>
+    </div>
+    <div class="card">
+        <div class="card-title">💾 ڈیٹا انتظام</div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+            <button class="btn btn-secondary" onclick="exportData()">📤 تمام ڈیٹا برآمد کریں (بیک اپ)</button>
+            <div class="fg">
+                <label>ڈیٹا درآمد کریں (بیک اپ سے بحال)</label>
+                <input type="file" accept=".json" onchange="importData(event)">
+            </div>
+            <button class="btn btn-danger btn-sm" onclick="confirmClearAll()">🗑️ تمام ڈیٹا مٹائیں</button>
+            <button class="btn btn-danger" onclick="confirmFullReset()" style="background:#7b1fa2;">🔄 کلائنٹ کے لیے مکمل ری سیٹ</button>
+        </div>
+    </div>
+</div>
+
+
+<!-- ══════════════════════════════════════ SUPPLIERS TAB ══ -->
+<div id="tab-suppliers" class="tab-content">
+    <div class="card">
+        <div class="card-title" id="suppFormTitle">➕ نیا سپلائر شامل کریں</div>
+        <input type="hidden" id="editSupplierId" value="">
+        <div class="form-row c2">
+            <div class="fg">
+                <label>سپلائر کا نام</label>
+                <input type="text" id="newSupplierName" placeholder="مثلاً محمد علی" dir="auto">
+            </div>
+            <div class="fg">
+                <label>رابطہ نمبر</label>
+                <input type="text" id="newSupplierContact" placeholder="مثلاً 0300-0000000">
+            </div>
+        </div>
+        <div class="fg" style="margin-bottom:10px;">
+            <label>بنیادی قیمت (₨/لیٹر) — آمد میں خودکار آئے گی</label>
+            <input type="number" id="newSupplierBasePrice" placeholder="0" step="0.5">
+        </div>
+        <div style="display:flex;gap:8px;">
+            <button class="btn btn-primary" style="flex:1;" id="suppSaveBtn" onclick="saveSupplierForm()">✚ سپلائر شامل کریں</button>
+            <button class="btn btn-secondary" id="suppCancelBtn" style="display:none;" onclick="cancelSupplierEdit()">✕ منسوخ</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-title">📋 سپلائرز کی فہرست</div>
+        <div id="suppliersMgmtList"><div class="alert alert-info">کوئی سپلائر نہیں۔</div></div>
+    </div>
+
+    <div class="card">
+        <div class="card-title">💳 سپلائر ادائیگی اندراج</div>
+        <div class="form-row c2">
+            <div class="fg">
+                <label>سپلائر منتخب کریں</label>
+                <select id="paySupplierSelect"><option value="">-- منتخب کریں --</option></select>
+            </div>
+            <div class="fg">
+                <label>تاریخ</label>
+                <input type="date" id="paySupplierDate">
+            </div>
+        </div>
+        <div class="form-row c2">
+            <div class="fg">
+                <label>رقم (₨)</label>
+                <input type="number" id="paySupplierAmount" placeholder="0">
+            </div>
+            <div class="fg">
+                <label>نوٹ (اختیاری)</label>
+                <input type="text" id="paySupplierNote" placeholder="مثلاً ہفتہ وار ادائیگی" dir="auto">
+            </div>
+        </div>
+        <button class="btn btn-success btn-block" onclick="addSupplierPayment()">✔ ادائیگی محفوظ کریں</button>
+    </div>
+
+    <div class="card">
+        <div class="card-title">📒 سپلائر لیجر</div>
+        <div class="form-row c3">
+            <div class="fg">
+                <label>سپلائر</label>
+                <select id="ledgerSupplierSelect" onchange="renderSupplierLedger()"><option value="">-- منتخب کریں --</option></select>
+            </div>
+            <div class="fg">
+                <label>شروع تاریخ</label>
+                <input type="date" id="ledgerDateFrom" onchange="renderSupplierLedger()">
+            </div>
+            <div class="fg">
+                <label>آخر تاریخ</label>
+                <input type="date" id="ledgerDateTo" onchange="renderSupplierLedger()">
+            </div>
+        </div>
+        <div id="supplierLedgerContent"><div class="alert alert-info">اوپر سپلائر اور تاریخ منتخب کریں۔</div></div>
+    </div>
+</div>
+
+<!-- ══════════════════════════════════════ CUSTOMERS TAB ══ -->
+<div id="tab-customers" class="tab-content">
+    <div class="card">
+        <div class="card-title" id="custFormTitle">➕ نیا گاہک شامل کریں</div>
+        <input type="hidden" id="editCustomerId" value="">
+        <div class="form-row c2">
+            <div class="fg">
+                <label>گاہک کا نام</label>
+                <input type="text" id="newCustomerName" placeholder="مثلاً احمد علی" dir="auto">
+            </div>
+            <div class="fg">
+                <label>رابطہ نمبر</label>
+                <input type="text" id="newCustomerContact" placeholder="مثلاً 0300-0000000">
+            </div>
+        </div>
+        <div class="form-row c2">
+            <div class="fg">
+                <label>قسم</label>
+                <select id="newCustomerType">
+                    <option value="retail">خوردہ (ریٹیل)</option>
+                    <option value="subshop">ذیلی دکان</option>
+                </select>
+            </div>
+            <div class="fg">
+                <label>بنیادی قیمت (₨/لیٹر)</label>
+                <input type="number" id="newCustomerRate" placeholder="0" step="0.5">
+            </div>
+        </div>
+        <div style="display:flex;gap:8px;">
+            <button class="btn btn-primary" style="flex:1;" id="custSaveBtn" onclick="saveCustomerForm()">✚ گاہک شامل کریں</button>
+            <button class="btn btn-secondary" id="custCancelBtn" style="display:none;" onclick="cancelCustomerEdit()">✕ منسوخ</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-title">📋 گاہکوں کی فہرست</div>
+        <div id="customersMgmtList"><div class="alert alert-info">کوئی گاہک نہیں۔</div></div>
+    </div>
+</div>
+
+<!-- ══════════════════════════════════════ SUBSHOPS TAB ══ -->
+<div id="tab-subshops" class="tab-content">
+    <div class="card">
+        <div class="card-title">🏪 ذیلی دکان منتخب کریں</div>
+        <div class="form-row c2">
+            <div class="fg">
+                <label>دکان</label>
+                <select id="subshopSelect" onchange="loadSubshopUI()"><option value="">-- دکان منتخب کریں --</option></select>
+            </div>
+            <div class="fg">
+                <label>تاریخ</label>
+                <input type="date" id="subshopDate" onchange="loadSubshopUI()">
+            </div>
+        </div>
+    </div>
+
+    <div id="subshopFormSection" style="display:none;">
+        <div class="card">
+            <div class="card-title">📦 ذخیرہ اور خریداری</div>
+            <div class="form-row c3">
+                <div class="fg">
+                    <label>ابتدائی ذخیرہ (L) <span class="auto-badge">خودکار</span></label>
+                    <input type="number" id="ssOpeningStock" placeholder="0" step="0.1" oninput="calcSubshop()">
+                </div>
+                <div class="fg">
+                    <label>دودھ آیا (L)</label>
+                    <input type="number" id="ssMilkReceived" placeholder="0" step="0.1" oninput="calcSubshop()">
+                </div>
+                <div class="fg">
+                    <label>خریداری قیمت (₨/L) <span class="auto-badge" style="background:#fff3e0;color:#e65100;">پیرنٹ سے</span></label>
+                    <input type="number" id="ssPurchasePrice" placeholder="0" step="0.5" oninput="calcSubshop()">
+                </div>
+            </div>
+            <div class="fg">
+                <label>بقایا ذخیرہ <span class="auto-badge">خودکار</span></label>
+                <input type="number" id="ssClosingStock" readonly placeholder="0">
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-title">🥛 دودھ فروخت</div>
+            <div class="form-row c2">
+                <div class="fg">
+                    <label>مقدار (لیٹر)</label>
+                    <input type="number" id="ssMilkSold" placeholder="0" step="0.1" oninput="calcSubshop()">
+                </div>
+                <div class="fg">
+                    <label>فروخت قیمت (₨/لیٹر)</label>
+                    <input type="number" id="ssMilkRate" placeholder="0" step="1" oninput="calcSubshop()">
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-title">🍦 دہی</div>
+            <div class="form-row c3">
+                <div class="fg">
+                    <label>دودھ استعمال (L) <span class="auto-badge" style="background:#fff3e0;color:#e65100;">اسٹاک گھٹے گا</span></label>
+                    <input type="number" id="ssDahiMilkUsed" placeholder="0" step="0.1" oninput="calcSubshop()">
+                </div>
+                <div class="fg">
+                    <label>دہی بنا (کلو)</label>
+                    <input type="number" id="ssDahiKg" placeholder="0" step="0.1" oninput="calcSubshop()">
+                </div>
+                <div class="fg">
+                    <label>قیمت (₨/کلو)</label>
+                    <input type="number" id="ssDahiRate" placeholder="0" step="1" oninput="calcSubshop()">
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-title">📊 خلاصہ و منافع</div>
+            <div class="divider">ذخیرہ</div>
+            <div class="ss-stock-row"><span>ابتدائی ذخیرہ</span><span id="ss-d-opening" class="bold tb">0 L</span></div>
+            <div class="ss-stock-row"><span>دودھ آیا</span><span id="ss-d-received" class="bold">0 L</span></div>
+            <div class="ss-stock-row"><span>دودھ فروخت</span><span id="ss-d-sold" class="bold tr">0 L</span></div>
+            <div class="ss-stock-row"><span>دہی میں دودھ</span><span id="ss-d-dahi" class="bold" style="color:#e65100;">0 L</span></div>
+            <div class="ss-stock-row"><span class="bold">بقایا ذخیرہ</span><span id="ss-d-closing" class="bold tb">0 L</span></div>
+            <div class="divider">آمدنی و لاگت</div>
+            <div class="ss-stock-row"><span>دودھ فروخت آمدنی</span><span id="ss-d-milkinc" class="bold tg">₨0</span></div>
+            <div class="ss-stock-row"><span>دہی فروخت آمدنی</span><span id="ss-d-dahiinc" class="bold tg">₨0</span></div>
+            <div class="ss-stock-row"><span class="bold">کل آمدنی</span><span id="ss-d-total" class="bold tg">₨0</span></div>
+            <div class="ss-stock-row"><span>خریداری لاگت <span style="font-size:0.7rem;color:#888;">(آیا × قیمت)</span></span><span id="ss-d-cost" class="bold tr">₨0</span></div>
+            <div class="ss-stock-row"><span>دکان اخراجات <span style="font-size:0.7rem;color:#888;">(کرایہ، بجلی وغیرہ)</span></span><span id="ss-d-shopexp" class="bold tr">₨0</span></div>
+            <div class="ss-stock-row" style="border-top:2px solid #e2e8f0;margin-top:6px;padding-top:10px;">
+                <span class="bold" style="font-size:1rem;">خالص منافع / نقصان</span>
+                <span id="ss-d-profit" class="bold" style="font-size:1.15rem;">₨0</span>
+            </div>
+            <button class="btn btn-primary btn-block mt-8" onclick="saveSubshopRecord()">💾 ذیلی دکان ریکارڈ محفوظ کریں</button>
+        </div>
+    </div>
+</div>
+
+</div><!-- /content -->
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.2/sql-wasm.js"></script>
+<script>
+'use strict';
+// ══════════════════════════════════════════════════════════
+// SQLITE DATABASE
+// ══════════════════════════════════════════════════════════
+const DB_IDB_KEY = 'milkShopSQLite';
+let db  = null;
+let idb = null;
+
+function openIDB() {
+    if (idb) return Promise.resolve(idb);
+    return new Promise((resolve, reject) => {
+        const req = indexedDB.open('milkShopDB', 1);
+        req.onupgradeneeded = e => e.target.result.createObjectStore('store');
+        req.onsuccess = e => { idb = e.target.result; resolve(idb); };
+        req.onerror = () => reject(req.error);
+    });
+}
+
+async function idbGet(key) {
+    const store = await openIDB();
+    return new Promise((resolve, reject) => {
+        const tx = store.transaction('store', 'readonly');
+        const r  = tx.objectStore('store').get(key);
+        r.onsuccess = () => resolve(r.result);
+        r.onerror   = () => reject(r.error);
+    });
+}
+
+async function idbSet(key, value) {
+    const store = await openIDB();
+    return new Promise((resolve, reject) => {
+        const tx = store.transaction('store', 'readwrite');
+        tx.objectStore('store').put(value, key);
+        tx.oncomplete = () => resolve();
+        tx.onerror    = () => reject(tx.error);
+    });
+}
+
+async function initDB() {
+    const SQL  = await initSqlJs({
+        locateFile: file => `https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.2/${file}`
+    });
+    const saved = await idbGet(DB_IDB_KEY);
+    db = saved ? new SQL.Database(new Uint8Array(saved)) : new SQL.Database();
+    db.run(`CREATE TABLE IF NOT EXISTS config   (key TEXT PRIMARY KEY, value TEXT)`);
+    db.run(`CREATE TABLE IF NOT EXISTS day_data (date TEXT PRIMARY KEY, data  TEXT)`);
+    db.run(`CREATE TABLE IF NOT EXISTS suppliers (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, contact TEXT DEFAULT '', base_price REAL DEFAULT 0)`);
+    // add base_price column to existing DBs that were created before this field existed
+    try { db.run(`ALTER TABLE suppliers ADD COLUMN base_price REAL DEFAULT 0`); } catch(e) {}
+    db.run(`CREATE TABLE IF NOT EXISTS customers (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, contact TEXT DEFAULT '', type TEXT DEFAULT 'retail', default_rate REAL DEFAULT 0)`);
+    db.run(`CREATE TABLE IF NOT EXISTS supplier_payments (id INTEGER PRIMARY KEY AUTOINCREMENT, date TEXT NOT NULL, supplier_id INTEGER NOT NULL, amount REAL DEFAULT 0, notes TEXT DEFAULT '')`);
+    db.run(`CREATE TABLE IF NOT EXISTS subshop_records (id INTEGER PRIMARY KEY AUTOINCREMENT, date TEXT NOT NULL, shop_id INTEGER NOT NULL, shop_name TEXT, opening_stock REAL DEFAULT 0, milk_received REAL DEFAULT 0, milk_sold REAL DEFAULT 0, milk_rate REAL DEFAULT 0, dahi_milk_liters REAL DEFAULT 0, dahi_kg REAL DEFAULT 0, dahi_rate REAL DEFAULT 0, purchase_price REAL DEFAULT 0, exp_salaries REAL DEFAULT 0, exp_petrol REAL DEFAULT 0, UNIQUE(date, shop_id))`);
+    try { db.run(`ALTER TABLE subshop_records ADD COLUMN purchase_price REAL DEFAULT 0`); } catch(e) {}
+    try { db.run(`ALTER TABLE subshop_records ADD COLUMN exp_salaries REAL DEFAULT 0`); } catch(e) {}
+    try { db.run(`ALTER TABLE subshop_records ADD COLUMN exp_petrol REAL DEFAULT 0`); } catch(e) {}
+}
+
+function saveDB() {
+    if (!db) return;
+    idbSet(DB_IDB_KEY, db.export().buffer).catch(console.error);
+}
+
+// ══════════════════════════════════════════════════════════
+// CONSTANTS & STATE
+// ══════════════════════════════════════════════════════════
+let currentDate = todayStr();
+let cfg = {};
+
+function todayStr() {
+    return new Date().toISOString().slice(0, 10);
+}
+
+// ══════════════════════════════════════════════════════════
+// CONFIG (settings)
+// ══════════════════════════════════════════════════════════
+function defaultCfg() {
+    return { shopName: 'SIAL MILK SUPPLY POINT', ownerName: 'AZIZULLAH', contact: '0346-4861852', tsStandard: 13, basePrice: 150 };
+}
+
+function loadCfg() {
+    if (!db) return defaultCfg();
+    const res = db.exec(`SELECT value FROM config WHERE key = 'config'`);
+    return (res.length && res[0].values.length) ? JSON.parse(res[0].values[0][0]) : defaultCfg();
+}
+
+function saveCfg() {
+    db.run(`INSERT OR REPLACE INTO config (key, value) VALUES ('config', ?)`, [JSON.stringify(cfg)]);
+    saveDB();
+}
+
+function saveSettingsForm() {
+    cfg.shopName   = val('settShopName')  || cfg.shopName;
+    cfg.ownerName  = val('settOwnerName') || cfg.ownerName;
+    cfg.contact    = val('settContact');
+    cfg.tsStandard = flt('settTsStd')     || 13;
+    cfg.basePrice  = flt('settBasePrice') || 150;
+    saveCfg();
+    applySettingsToUI();
+}
+
+function saveSettings() {
+    // Called from inward tab when TS/base price change
+    cfg.tsStandard = flt('tsStandard') || cfg.tsStandard;
+    cfg.basePrice  = flt('basePrice')  || cfg.basePrice;
+    saveCfg();
+    applySettingsToUI();
+    autoCalc();
+}
+
+function applySettingsToUI() {
+    setText('hShopName', cfg.shopName);
+    setText('d-sname',   cfg.shopName);
+    setText('d-tsstd',   cfg.tsStandard);
+    setText('d-bprice',  '₨' + cfg.basePrice);
+    setVal('tsStandard',    cfg.tsStandard);
+    setVal('basePrice',     cfg.basePrice);
+    setVal('milkSellPrice', cfg.basePrice);
+    setVal('settShopName',  cfg.shopName);
+    setVal('settOwnerName', cfg.ownerName);
+    setVal('settContact',   cfg.contact);
+    setVal('settTsStd',     cfg.tsStandard);
+    setVal('settBasePrice', cfg.basePrice);
+}
+
+// ══════════════════════════════════════════════════════════
+// DATA STORE
+// ══════════════════════════════════════════════════════════
+function getAllData() {
+    if (!db) return {};
+    const res = db.exec(`SELECT date, data FROM day_data`);
+    if (!res.length) return {};
+    const all = {};
+    res[0].values.forEach(([date, data]) => { all[date] = JSON.parse(data); });
+    return all;
+}
+
+function getDayData(date) {
+    if (!db) return emptyDay();
+    const res = db.exec(`SELECT data FROM day_data WHERE date = ?`, [date]);
+    return (res.length && res[0].values.length) ? JSON.parse(res[0].values[0][0]) : emptyDay();
+}
+
+function emptyDay() {
+    return {
+        openingStock: 0,
+        milkEntries: [],
+        sales: { customerSales:[], milkQty:0, milkPrice:0, curdQty:0, curdPieces:0, curdPrice:0, otherSales:[] },
+        expenses: { rent:4600, electricity:1500, salaries:1600, bags:1400, petrol:800, company:0, jhangOut:0, jhangIn:0, gas:1000, committee:5200, repairHappened:false, repair:0, repairDesc:'', otherExpenses:[] }
+    };
+}
+
+function saveDayData() {
+    const snap = snapshotCurrent();
+    db.run(`INSERT OR REPLACE INTO day_data (date, data) VALUES (?, ?)`, [currentDate, JSON.stringify(snap)]);
+    saveDB();
+    updateDashboard();
+    if (activeTab() === 'report') buildReport(currentDate, 'reportContent');
+}
+
+function snapshotCurrent() {
+    const data = getDayData(currentDate);
+
+    data.openingStock = flt('openingStock');
+
+    data.sales.customerSales = [];
+    qAll('.cs-row').forEach(r => {
+        const sel    = r.querySelector('.cs-customer');
+        const custId = sel ? parseInt(sel.value) || 0 : 0;
+        const custNm = sel ? (sel.options[sel.selectedIndex]?.text || '') : '';
+        const qty    = parseFloat(r.querySelector('.cs-qty')?.value)  || 0;
+        const rate   = parseFloat(r.querySelector('.cs-rate')?.value) || 0;
+        if (custId || qty) data.sales.customerSales.push({ customerId: custId, customerName: custNm, qty, rate, amount: +(qty * rate).toFixed(2) });
+    });
+    // legacy fallback totals (kept for report backward compat)
+    data.sales.milkQty   = data.sales.customerSales.reduce((a,x)=>a+x.qty, 0);
+    data.sales.milkPrice = cfg.basePrice;
+    data.sales.curdQty    = flt('curdQty');
+    data.sales.curdPieces = flt('curdPieces');
+    data.sales.curdPrice  = flt('curdPrice');
+
+    data.sales.otherSales = [];
+    qAll('.other-sale-row').forEach(r => {
+        const name = r.querySelector('.os-name')?.value.trim() || '';
+        const qty  = parseFloat(r.querySelector('.os-qty')?.value)   || 0;
+        const price= parseFloat(r.querySelector('.os-price')?.value) || 0;
+        if (name || qty || price) data.sales.otherSales.push({ name, qty, price, amount: qty * price });
+    });
+
+    data.expenses.rent           = flt('expRent');
+    data.expenses.electricity    = flt('expElectricity');
+    data.expenses.salaries       = flt('expSalaries');
+    data.expenses.bags           = flt('expBags');
+    data.expenses.petrol         = flt('expPetrol');
+    data.expenses.company        = flt('expCompany');
+    data.expenses.jhangOut       = flt('expJhangOut');
+    data.expenses.jhangIn        = flt('incJhangIn');
+    data.expenses.gas            = flt('expGas');
+    data.expenses.committee      = flt('expCommittee');
+    data.expenses.repairHappened = el('repairCheck')?.checked || false;
+    data.expenses.repair         = flt('expRepair');
+    data.expenses.repairDesc     = val('repairDesc');
+    data.expenses.otherExpenses  = [];
+    qAll('.other-exp-row').forEach(r => {
+        const name   = r.querySelector('.oe-name')?.value.trim() || '';
+        const amount = parseFloat(r.querySelector('.oe-amt')?.value) || 0;
+        if (name || amount) data.expenses.otherExpenses.push({ name, amount });
+    });
+
+    return data;
+}
+
+function loadDayIntoUI(date) {
+    const data = getDayData(date);
+
+    // Auto-populate opening stock from previous day's closing if not manually set
+    if (!data.openingStock) {
+        const prev = new Date(date + 'T00:00:00');
+        prev.setDate(prev.getDate() - 1);
+        const prevStr = prev.toISOString().slice(0, 10);
+        const prevRes = db ? db.exec(`SELECT 1 FROM day_data WHERE date = ?`, [prevStr]) : [];
+        if (prevRes.length && prevRes[0].values.length) {
+            const prevResult = computeDay(prevStr);
+            if (prevResult.closing > 0) {
+                data.openingStock = prevResult.closing;
+            }
+        }
+    }
+
+    setVal('openingStock', data.openingStock || '');
+
+    el('customerSalesList').innerHTML = '';
+    (data.sales.customerSales || []).forEach(cs => addCustomerSaleRow(cs));
+    setVal('curdQty',       data.sales.curdQty     || '');
+    setVal('curdPieces',    data.sales.curdPieces  || '');
+    setVal('curdPrice',     data.sales.curdPrice   || '');
+
+    // Other sales rows
+    el('otherSalesList').innerHTML = '';
+    (data.sales.otherSales || []).forEach(s => addOtherSaleRow(s));
+
+    // Expenses
+    setVal('expRent',        data.expenses.rent        || '');
+    setVal('expElectricity', data.expenses.electricity || '');
+    setVal('expSalaries',    data.expenses.salaries    || '');
+    setVal('expBags',        data.expenses.bags        || '');
+    setVal('expPetrol',      data.expenses.petrol      || '');
+    setVal('expCompany',     data.expenses.company     || '');
+    setVal('expJhangOut',    data.expenses.jhangOut    || '');
+    setVal('incJhangIn',     data.expenses.jhangIn     || '');
+    setVal('expGas',         data.expenses.gas         || '');
+    setVal('expCommittee',   data.expenses.committee   || '');
+
+    const rc = el('repairCheck');
+    if (rc) { rc.checked = data.expenses.repairHappened; toggleRepair(); }
+    setVal('expRepair',  data.expenses.repair     || '');
+    setVal('repairDesc', data.expenses.repairDesc || '');
+
+    el('otherExpList').innerHTML = '';
+    (data.expenses.otherExpenses || []).forEach(e => addOtherExpRow(e));
+
+    renderMilkEntries(data.milkEntries || []);
+    populateSupplierSelects();
+    populateCustomerSelects();
+    calcSales();
+    calcExpenses();
+    updateDashboard();
+}
+
+// ══════════════════════════════════════════════════════════
+// TS / PRICE FORMULA
+// ══════════════════════════════════════════════════════════
+function calcTS(fat, lr) {
+    // Richmond formula: TS% = 1.22×fat% + 0.25×LR + 0.72  (full precision — no rounding)
+    const ts  = 1.22 * fat + 0.25 * lr + 0.72;
+    const snf = ts - fat;
+    return { ts, snf };
+}
+
+function autoCalc() {
+    const fat   = flt('fatPct'), lr = flt('lrValue'), qty = flt('milkQty');
+    const tsStd = flt('tsStandard') || cfg.tsStandard;
+    const bp    = flt('basePrice')  || cfg.basePrice;
+
+    if (fat > 0 && lr > 0) {
+        const { ts, snf } = calcTS(fat, lr);   // full precision
+        const adj   = qty * ts / tsStd;        // full precision
+        const total = adj * bp;                // full precision
+        setVal('tsCalc',     ts.toFixed(3));   // show 3 decimal places e.g. 13.387
+        setVal('snfCalc',    snf.toFixed(3));
+        setVal('adjLiters',  adj.toFixed(2));
+        setVal('totalAmount', qty > 0 ? total.toFixed(2) : '');
+    } else {
+        ['tsCalc','snfCalc','adjLiters','totalAmount'].forEach(id => setVal(id, ''));
+    }
+}
+
+// ══════════════════════════════════════════════════════════
+// MILK ENTRIES
+// ══════════════════════════════════════════════════════════
+function addMilkEntry() {
+    const suppSel  = el('supplierName');
+    const suppId   = parseInt(suppSel?.value) || 0;
+    const supplier = suppSel ? (suppSel.options[suppSel.selectedIndex]?.text || '').trim() : '';
+    const qty      = flt('milkQty');
+    const fat      = flt('fatPct');
+    const lr       = flt('lrValue');
+
+    if (!suppId) { alert('براہ کرم سپلائر منتخب کریں۔'); return; }
+    if (qty <= 0)  { alert('براہ کرم مقدار (لیٹر) درج کریں۔'); return; }
+    if (fat <= 0 || lr <= 0) { alert('براہ کرم چکنائی% اور LR درج کریں۔'); return; }
+
+    const bp    = flt('basePrice') || cfg.basePrice;
+    const tsStd = flt('tsStandard') || cfg.tsStandard;
+    const { ts, snf } = calcTS(fat, lr);          // full precision
+    const adjLiters   = qty * ts / tsStd;          // full precision
+    const total       = +(adjLiters * bp).toFixed(2); // round only the final rupee amount
+
+    const all  = getAllData();
+    const data = all[currentDate] || emptyDay();
+    data.milkEntries.push({ supplierId: suppId, supplier, qty, fat, lr, snf, ts, adjLiters, pricePerLiter: bp, total });
+
+    // Merge with any other unsaved form data
+    const snap = snapshotCurrent();
+    snap.milkEntries = data.milkEntries;
+    db.run(`INSERT OR REPLACE INTO day_data (date, data) VALUES (?, ?)`, [currentDate, JSON.stringify(snap)]);
+    saveDB();
+
+    // Clear entry form
+    ['milkQty','fatPct','lrValue','tsCalc','snfCalc','adjLiters','totalAmount'].forEach(id => setVal(id, ''));
+    el('supplierName').focus();
+
+    renderMilkEntries(data.milkEntries);
+    buildSupplierDatalist();
+    updateDashboard();
+}
+
+function deleteMilkEntry(idx) {
+    if (!confirm('یہ اندراج ہٹائیں؟')) return;
+    const all  = getAllData();
+    const data = all[currentDate] || emptyDay();
+    data.milkEntries.splice(idx, 1);
+    db.run(`INSERT OR REPLACE INTO day_data (date, data) VALUES (?, ?)`, [currentDate, JSON.stringify(data)]);
+    saveDB();
+    renderMilkEntries(data.milkEntries);
+    updateDashboard();
+}
+
+function renderMilkEntries(entries) {
+    const list  = el('milkEntriesList');
+    const total = el('milkEntriesTotal');
+    if (!entries || entries.length === 0) {
+        list.innerHTML = '<div class="alert alert-info">ابھی کوئی اندراج نہیں۔ اوپر سپلائر سے دودھ شامل کریں۔</div>';
+        total.style.display = 'none';
+        return;
+    }
+    let totQty = 0, totAdj = 0, totPay = 0;
+    list.innerHTML = entries.map((e, i) => {
+        totQty += e.qty;
+        totAdj += (e.adjLiters ?? e.qty);
+        totPay += e.total;
+        const adj = e.adjLiters ?? e.qty;
+        return `<div class="entry-item">
+            <button class="del-btn" onclick="deleteMilkEntry(${i})">×</button>
+            <div class="entry-title">🧑‍🌾 ${e.supplier}</div>
+            <div class="chips">
+                <div class="chip"><span class="chip-lbl">اصل مقدار</span><span class="chip-val">${e.qty} L</span></div>
+                <div class="chip"><span class="chip-lbl">چکنائی%</span><span class="chip-val">${e.fat}%</span></div>
+                <div class="chip"><span class="chip-lbl">LR</span><span class="chip-val">${e.lr}</span></div>
+                <div class="chip"><span class="chip-lbl">SNF%</span><span class="chip-val">${e.snf || '—'}%</span></div>
+                <div class="chip"><span class="chip-lbl">TS%</span><span class="chip-val">${e.ts}%</span></div>
+                <div class="chip" style="background:#e8f0fe;border-color:#90caf9;"><span class="chip-lbl">13TS لیٹر</span><span class="chip-val" style="color:#1565C0;">${adj} L</span></div>
+                <div class="chip green" style="grid-column:span 3;"><span class="chip-lbl">کل ادائیگی</span><span class="chip-val" style="font-size:1rem;">₨${e.total.toFixed(0)}</span></div>
+            </div>
+        </div>`;
+    }).join('');
+    setText('totalMilkQty',     totQty.toFixed(1) + ' L');
+    setText('totalAdjLiters',   totAdj.toFixed(2) + ' L');
+    setText('totalSupplierPay', '₨' + totPay.toFixed(0));
+
+    total.style.display = 'block';
+}
+
+function buildSupplierDatalist() { populateSupplierSelects(); }
+
+// ══════════════════════════════════════════════════════════
+// SALES CALCULATIONS
+// ══════════════════════════════════════════════════════════
+function calcSales() {
+    let milkQty = 0, milkAmt = 0;
+    qAll('.cs-row').forEach(r => {
+        const qty  = parseFloat(r.querySelector('.cs-qty')?.value)  || 0;
+        const rate = parseFloat(r.querySelector('.cs-rate')?.value) || 0;
+        const amt  = qty * rate;
+        milkQty += qty; milkAmt += amt;
+        const amtEl = r.querySelector('.cs-amount');
+        if (amtEl) amtEl.value = amt > 0 ? amt.toFixed(2) : '';
+    });
+    setText('totalMilkSoldDisp', milkQty.toFixed(1) + ' L');
+    setText('milkSaleAmt', '₨' + milkAmt.toFixed(0));
+
+    const curdAmt = flt('curdQty') * flt('curdPrice');
+    let otherAmt  = 0;
+    qAll('.other-sale-row').forEach(r => {
+        otherAmt += (parseFloat(r.querySelector('.os-qty')?.value)||0) * (parseFloat(r.querySelector('.os-price')?.value)||0);
+    });
+    setVal('curdSaleAmt', curdAmt.toFixed(2));
+    setText('totalSalesAmt', '₨' + (milkAmt + curdAmt + otherAmt).toFixed(0));
+    updateDashboard();
+}
+
+function addOtherSaleRow(data = null) {
+    const div = document.createElement('div');
+    div.className = 'other-sale-row form-row c3 mt-8';
+    div.innerHTML = `
+        <div class="fg"><input type="text"   class="os-name"  placeholder="چیز کا نام" value="${data?.name||''}" oninput="saveDayData()" dir="auto"></div>
+        <div class="fg"><input type="number" class="os-qty"   placeholder="مقدار"      value="${data?.qty ||''}" oninput="calcSales();saveDayData()"></div>
+        <div class="fg flex gap8">
+            <input type="number" class="os-price" placeholder="₨/یونٹ" value="${data?.price||''}" oninput="calcSales();saveDayData()">
+            <button class="btn btn-danger btn-xs" onclick="this.closest('.other-sale-row').remove();calcSales();saveDayData()">✕</button>
+        </div>`;
+    el('otherSalesList').appendChild(div);
+}
+
+// ══════════════════════════════════════════════════════════
+// EXPENSES
+// ══════════════════════════════════════════════════════════
+function toggleRepair() {
+    el('repairSection').style.display = el('repairCheck').checked ? 'block' : 'none';
+}
+
+function calcExpenses() {
+    const ids  = ['expSalaries','expPetrol','expRent','expElectricity','expBags','expCompany','expJhangOut','expGas','expCommittee'];
+    let total  = ids.reduce((s,id) => s + flt(id), 0);
+    if (el('repairCheck')?.checked) total += flt('expRepair');
+    qAll('.other-exp-row').forEach(r => { total += parseFloat(r.querySelector('.oe-amt')?.value)||0; });
+    const jin = flt('incJhangIn');
+    setText('totalShopExp',  '₨' + total.toFixed(0));
+    setText('jhangInDisplay','₨' + jin.toFixed(0));
+    updateDashboard();
+}
+
+function addOtherExpRow(data = null) {
+    const div = document.createElement('div');
+    div.className = 'other-exp-row form-row c2 mt-8';
+    div.innerHTML = `
+        <div class="fg"><input type="text"   class="oe-name" placeholder="خرچ کا نام" value="${data?.name||''}" oninput="saveDayData()" dir="auto"></div>
+        <div class="fg flex gap8">
+            <input type="number" class="oe-amt" placeholder="رقم (₨)" value="${data?.amount||''}" oninput="calcExpenses();saveDayData()">
+            <button class="btn btn-danger btn-xs" onclick="this.closest('.other-exp-row').remove();calcExpenses();saveDayData()">✕</button>
+        </div>`;
+    el('otherExpList').appendChild(div);
+}
+
+// ══════════════════════════════════════════════════════════
+// DASHBOARD
+// ══════════════════════════════════════════════════════════
+function computeDay(date) {
+    const data = getDayData(date);
+    const s    = data.sales    || {};
+    const e    = data.expenses || {};
+
+    const received   = (data.milkEntries||[]).reduce((a,x)=>a+x.qty, 0);
+    const supplierPay= (data.milkEntries||[]).reduce((a,x)=>a+x.total, 0);
+    const opening    = data.openingStock || 0;
+    const custSales  = s.customerSales || [];
+    const milkSold   = custSales.length > 0 ? custSales.reduce((a,x)=>a+(x.qty||0),0) : (s.milkQty||0);
+    const closing    = opening + received - milkSold;
+
+    const milkInc    = custSales.length > 0 ? custSales.reduce((a,x)=>a+(x.amount||0),0) : milkSold*(s.milkPrice||0);
+    const curdInc    = (s.curdQty||0) * (s.curdPrice||0);
+    const otherInc   = (s.otherSales||[]).reduce((a,x)=>a+(x.amount||0), 0);
+    const jhangIn    = e.jhangIn || 0;
+    const totalInc   = milkInc + curdInc + otherInc + jhangIn;
+
+    const shopExp    = (e.salaries||0) + (e.petrol||0);
+    const totalExp   = supplierPay + shopExp;
+    const profit     = totalInc - totalExp;
+
+    return { received, supplierPay, opening, milkSold, closing,
+             milkInc, curdInc, otherInc, jhangIn, totalInc,
+             shopExp, totalExp, profit,
+             curdQty: s.curdQty||0,
+             data };
+}
+
+function updateDashboard() {
+    const r = computeDay(currentDate);
+    setText('d-stock',   r.closing.toFixed(1) + ' L');
+    setText('d-income',  '₨' + r.totalInc.toFixed(0));
+    setText('d-expense', '₨' + r.totalExp.toFixed(0));
+    setText('d-profit',  '₨' + Math.abs(r.profit).toFixed(0));
+    setText('d-profit-lbl', r.profit >= 0 ? '📈 خالص منافع' : '📉 خالص نقصان');
+    el('d-profit-card').className = 'sum-card ' + (r.profit >= 0 ? 'green' : 'red');
+
+    setText('d-opening',  r.opening.toFixed(1) + ' L');
+    setText('d-received', r.received.toFixed(1) + ' L');
+    setText('d-sold',     r.milkSold.toFixed(1) + ' L');
+    setText('d-curd',     r.curdQty.toFixed(1) + ' kg');
+    setText('d-closing',  r.closing.toFixed(1) + ' L');
+    setText('d-sname',    cfg.shopName);
+    setText('d-tsstd',    cfg.tsStandard);
+    setText('d-bprice',   '₨' + cfg.basePrice);
+    setText('hShopName',  cfg.shopName);
+}
+
+// ══════════════════════════════════════════════════════════
+// REPORT BUILDER
+// ══════════════════════════════════════════════════════════
+function buildReport(date, containerId) {
+    const r = computeDay(date);
+    const d = r.data;
+    const s = d.sales    || {};
+    const e = d.expenses || {};
+
+    // ── Expense rows — each label maps directly to its own value ──
+    const expList = [
+        { lbl: 'تنخواہ',   val: e.salaries    || 0 },
+        { lbl: 'پٹرول',    val: e.petrol      || 0 },
+        { lbl: 'کرایہ',    val: e.rent        || 0 },
+        { lbl: 'بجلی',     val: e.electricity || 0 },
+        { lbl: 'شاپر',     val: e.bags        || 0 },
+        { lbl: 'گیس',      val: e.gas         || 0 },
+        { lbl: 'کمیٹی',    val: e.committee   || 0 },
+        { lbl: 'کمپنی',    val: e.company     || 0 },
+        { lbl: 'جھنگ',     val: e.jhangOut    || 0 },
+        { lbl: 'مرمت',     val: e.repairHappened ? (e.repair||0) : 0 },
+        ...(e.otherExpenses||[]).map(x => ({ lbl: x.name, val: x.amount||0 })),
+    ];
+
+    // ── Sales summary rows ──
+    const custSalesRows = (s.customerSales||[]).length > 0
+        ? (s.customerSales||[]).map(x => ({ lbl: x.customerName||'گاہک', val: x.amount||0, detail: `${x.qty}L × ₨${x.rate}` }))
+        : [{ lbl: 'دودھ فروخت', val: r.milkInc, detail: `${s.milkQty||0}L × ₨${s.milkPrice||0}` }];
+    const salesList = [
+        ...custSalesRows,
+        { lbl: 'دہی فروخت',   val: r.curdInc,  detail: `${s.curdQty||0}kg × ₨${s.curdPrice||0}` },
+        ...(s.otherSales||[]).map(x=>({ lbl: x.name, val: x.amount||0, detail: `${x.qty}×₨${x.price}` })),
+        ...(r.jhangIn > 0 ? [{ lbl: 'جھنگ آیا', val: r.jhangIn, detail: '' }] : []),
+    ].filter(x => x.val > 0);
+
+    const milkRows = d.milkEntries || [];
+    const MIN_ROWS = 10;
+    const totalRows = Math.max(milkRows.length, expList.length, MIN_ROWS);
+
+    let rows = '';
+    for (let i = 0; i < totalRows; i++) {
+        const m  = milkRows[i];
+        const ex = expList[i];
+        rows += `<tr>
+            <td style="text-align:right;">${m ? m.supplier : ''}</td>
+            <td>${m ? m.qty : ''}</td>
+            <td>${m ? m.fat+'%' : ''}</td>
+            <td>${m ? m.lr : ''}</td>
+            <td>${m ? (m.adjLiters ?? m.qty) : ''}</td>
+            <td>${m ? '₨'+m.total.toFixed(0) : ''}</td>
+            <td class="exp-lbl">${ex ? ex.lbl : ''}</td>
+            <td class="exp-val">${ex && ex.val > 0 ? '₨'+ex.val.toFixed(0) : ''}</td>
+        </tr>`;
+    }
+
+    // Sales rows block
+    let salesBlock = '';
+    if (salesList.length) {
+        salesBlock = salesList.map(x =>
+            `<tr style="background:#f9fff9;">
+                <td colspan="3" style="text-align:right;font-weight:700;">${x.lbl}</td>
+                <td colspan="2" style="font-size:0.75rem;color:#555;">${x.detail}</td>
+                <td style="font-weight:800;color:#2e7d32;">₨${x.val.toFixed(0)}</td>
+                <td></td><td></td>
+            </tr>`
+        ).join('');
+    }
+
+    el(containerId).innerHTML = `
+    <div class="ph-page">
+
+        <!-- ══ HEADER ══ -->
+        <div class="ph-header">
+            <div class="ph-logo">🥛</div>
+            <div>
+                <div class="ph-shopname">${cfg.shopName}</div>
+                <div class="ph-contact">${cfg.contact}</div>
+                <div class="ph-owner">${cfg.ownerName}</div>
+            </div>
+        </div>
+
+        <!-- ══ META ══ -->
+        <div class="ph-meta">
+            <span>تاریخ: <strong>${date}</strong></span>
+            <span>ٹینکر نمبر: _____________</span>
+        </div>
+        <div class="ph-meta">
+            <span>MT نام: _____________________________</span>
+            <span>ڈرائیور نام: ____________________</span>
+        </div>
+
+        <!-- ══ STOCK STRIP ══ -->
+        <div style="display:flex;justify-content:space-between;background:#e8f0fe;border:1px solid #1565C0;border-radius:6px;padding:5px 10px;margin:6px 0;font-size:0.82rem;flex-wrap:wrap;gap:4px;">
+            <span>ابتدائی ذخیرہ: <b>${r.opening.toFixed(1)} L</b></span>
+            <span>دودھ آیا: <b>${r.received.toFixed(1)} L</b></span>
+            <span>فروخت: <b>${r.milkSold.toFixed(1)} L</b></span>
+            ${(s.curdQty||0)>0 ? `<span>دہی: <b>${s.curdQty} kg</b></span>` : ''}
+            <span>بقایا: <b>${r.closing.toFixed(1)} L</b></span>
+        </div>
+
+        <!-- ══ MAIN TABLE ══ -->
+        <table class="ph-table">
+            <thead>
+                <tr>
+                    <th style="width:18%;">نام</th>
+                    <th>L اصل</th>
+                    <th>چکنائی</th>
+                    <th>LR</th>
+                    <th>${cfg.tsStandard}TS L</th>
+                    <th>ادائیگی</th>
+                    <th style="width:12%;">تفصیل</th>
+                    <th>رقم</th>
+                </tr>
+            </thead>
+            <tbody>
+                ${rows}
+            </tbody>
+            <tfoot>
+                ${salesBlock}
+                <tr class="ph-tot">
+                    <td colspan="4" style="text-align:right;">سپلائر کل ادائیگی</td>
+                    <td></td>
+                    <td>₨${r.supplierPay.toFixed(0)}</td>
+                    <td style="text-align:right;">کل اخراجات</td>
+                    <td>₨${r.shopExp.toFixed(0)}</td>
+                </tr>
+            </tfoot>
+        </table>
+
+        <!-- ══ EXPENSE BREAKDOWN ══ -->
+        <table class="ph-table" style="margin-top:6px;">
+            <thead>
+                <tr>
+                    <th colspan="4" style="text-align:center;background:#fff3e0;color:#e65100;">اخراجات کی تفصیل</th>
+                    <th colspan="4" style="text-align:center;background:#e8f5e9;color:#2e7d32;">فروخت کی تفصیل</th>
+                </tr>
+            </thead>
+            <tbody>
+                ${(()=>{
+                    const expVisible = expList.filter(x => x.val > 0);
+                    const salesVisible = salesList;
+                    const maxR = Math.max(expVisible.length, salesVisible.length, 1);
+                    let out = '';
+                    for(let i=0;i<maxR;i++){
+                        const ex = expVisible[i];
+                        const sl = salesVisible[i];
+                        out += `<tr>
+                            <td class="exp-lbl" style="width:20%;">${ex ? ex.lbl : ''}</td>
+                            <td class="exp-val" style="width:15%;font-weight:700;">${ex ? '₨'+ex.val.toFixed(0) : ''}</td>
+                            <td style="width:5%;border:none;background:white;"></td>
+                            <td style="width:5%;border:none;background:white;"></td>
+                            <td style="text-align:right;width:20%;font-weight:700;">${sl ? sl.lbl : ''}</td>
+                            <td style="width:20%;font-size:0.72rem;color:#555;">${sl ? (sl.detail||'') : ''}</td>
+                            <td style="width:15%;font-weight:800;color:#2e7d32;">${sl ? '₨'+sl.val.toFixed(0) : ''}</td>
+                            <td style="width:0;border:none;background:white;"></td>
+                        </tr>`;
+                    }
+                    return out;
+                })()}
+                <tr style="background:#f5f5f5;font-weight:800;border-top:2px solid #999;">
+                    <td style="text-align:right;" colspan="2">کل اخراجات (دکان): ₨${r.shopExp.toFixed(0)}</td>
+                    <td colspan="2" style="border:none;background:#f5f5f5;"></td>
+                    <td colspan="3" style="text-align:right;color:#2e7d32;">کل آمدنی: ₨${r.totalInc.toFixed(0)}</td>
+                    <td style="border:none;background:#f5f5f5;"></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- ══ PROFIT / LOSS STRIP ══ -->
+        <div class="ph-profit" style="color:${r.profit>=0?'#2e7d32':'#c62828'};">
+            سپلائر ادائیگی: ₨${r.supplierPay.toFixed(0)} &nbsp;|&nbsp;
+            دکان خرچ: ₨${r.shopExp.toFixed(0)} &nbsp;|&nbsp;
+            کل آمدنی: ₨${r.totalInc.toFixed(0)} &nbsp;|&nbsp;
+            <strong>${r.profit>=0?'خالص منافع':'خالص نقصان'}: ₨${Math.abs(r.profit).toFixed(0)}</strong>
+        </div>
+
+    </div>`;
+}
+
+// ══════════════════════════════════════════════════════════
+// HISTORY
+// ══════════════════════════════════════════════════════════
+function loadHistoryReport() {
+    const date = val('historyDate');
+    if (!date) return;
+    buildReport(date, 'historyReport');
+}
+
+function renderHistoryList() {
+    const all   = getAllData();
+    const dates = Object.keys(all).sort().reverse();
+    const list  = el('historyList');
+    if (dates.length === 0) { list.innerHTML = '<div class="alert alert-info">ابھی کوئی ریکارڈ نہیں۔</div>'; return; }
+    list.innerHTML = dates.map(date => {
+        const r = computeDay(date);
+        const d = new Date(date+'T00:00:00').toLocaleDateString('ur-PK', { weekday:'short', month:'short', day:'numeric', year:'numeric' });
+        return `<div class="hist-card" onclick="el('historyDate').value='${date}';loadHistoryReport()">
+            <div>
+                <div style="font-weight:700;">${d}</div>
+                <div style="font-size:0.72rem;color:#888;">${r.received.toFixed(1)}L آیا · ${r.milkSold.toFixed(1)}L فروخت</div>
+            </div>
+            <div style="text-align:left;">
+                <div style="font-weight:800;color:${r.profit>=0?'#2e7d32':'#c62828'};">₨${Math.abs(r.profit).toFixed(0)}</div>
+                <div style="font-size:0.7rem;color:#888;">${r.profit>=0?'منافع':'نقصان'}</div>
+            </div>
+        </div>`;
+    }).join('');
+}
+
+// ══════════════════════════════════════════════════════════
+// DATA EXPORT / IMPORT
+// ══════════════════════════════════════════════════════════
+function exportData() {
+    const blob = new Blob([JSON.stringify({ config: cfg, data: getAllData() }, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `doodh-shop-backup-${todayStr()}.json`;
+    a.click();
+}
+
+function importData(evt) {
+    const file = evt.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = e => {
+        try {
+            const parsed = JSON.parse(e.target.result);
+            if (parsed.config) { Object.assign(cfg, parsed.config); saveCfg(); }
+            const importedData = parsed.data || parsed;
+            db.run(`DELETE FROM day_data`);
+            Object.entries(importedData).forEach(([date, dayData]) => {
+                db.run(`INSERT OR REPLACE INTO day_data (date, data) VALUES (?, ?)`, [date, JSON.stringify(dayData)]);
+            });
+            saveDB();
+            alert('✅ ڈیٹا کامیابی سے درآمد ہو گیا!');
+            init();
+        } catch { alert('❌ غلط فائل۔ براہ کرم درست بیک اپ JSON فائل منتخب کریں۔'); }
+    };
+    reader.readAsText(file);
+}
+
+function confirmClearAll() {
+    const pwd = prompt('🔒 پاس ورڈ درج کریں:');
+    if (pwd === null) return;
+    if (pwd !== '462211') { alert('❌ غلط پاس ورڈ۔'); return; }
+    if (confirm('⚠️ یہ تمام ڈیٹا مستقل طور پر حذف کر دے گا!\n\nکیا آپ واقعی یقین رکھتے ہیں؟')) {
+        db.run(`DELETE FROM day_data`);
+        saveDB();
+        init();
+        alert('تمام ڈیٹا صاف ہو گیا۔');
+    }
+}
+
+function confirmFullReset() {
+    const pwd = prompt('🔒 پاس ورڈ درج کریں:');
+    if (pwd === null) return;
+    if (pwd !== '462211') { alert('❌ غلط پاس ورڈ۔'); return; }
+    if (confirm('⚠️ مکمل ری سیٹ!\n\nیہ تمام ڈیٹا اور دکان کی ترتیبات دونوں حذف کر دے گا۔\nکلائنٹ کو دینے سے پہلے یہ کریں۔\n\nکیا آپ یقین رکھتے ہیں؟')) {
+        db.run(`DELETE FROM day_data`);
+        db.run(`DELETE FROM config`);
+        saveDB();
+        cfg = defaultCfg();
+        alert('✅ سسٹم مکمل صاف ہو گیا۔ اب کلائنٹ کو دے سکتے ہیں۔');
+        init();
+    }
+}
+
+// ══════════════════════════════════════════════════════════
+// TAB SWITCHING
+// ══════════════════════════════════════════════════════════
+const TAB_NAMES = ['dashboard','inward','sales','expenses','report','history','settings','suppliers','customers','subshops'];
+
+function activeTab() {
+    for (const t of TAB_NAMES) {
+        if (el('tab-'+t)?.classList.contains('active')) return t;
+    }
+    return 'dashboard';
+}
+
+function switchTab(name) {
+    TAB_NAMES.forEach(t => {
+        el('tab-'+t)?.classList.remove('active');
+    });
+    qAll('.tab-btn').forEach((b,i) => {
+        b.classList.toggle('active', TAB_NAMES[i] === name);
+    });
+    el('tab-'+name)?.classList.add('active');
+
+    if (name === 'report')    buildReport(currentDate, 'reportContent');
+    if (name === 'history')   renderHistoryList();
+    if (name === 'settings')  applySettingsToUI();
+    if (name === 'suppliers') { renderSuppliersList(); populateSupplierSelects(); }
+    if (name === 'customers') renderCustomersList();
+    if (name === 'subshops')  { populateSubshopSelect(); loadSubshopUI(); }
+
+    // Scroll to top
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ══════════════════════════════════════════════════════════
+// HELPERS
+// ══════════════════════════════════════════════════════════
+function el(id)       { return document.getElementById(id); }
+function qAll(sel)    { return document.querySelectorAll(sel); }
+function val(id)      { return el(id)?.value || ''; }
+function flt(id)      { return parseFloat(el(id)?.value) || 0; }
+function setVal(id,v) { const e=el(id); if(e) e.value=v; }
+function setText(id,v){ const e=el(id); if(e) e.textContent=v; }
+
+// ══════════════════════════════════════════════════════════
+// CUSTOMER SALE ROWS
+// ══════════════════════════════════════════════════════════
+function addCustomerSaleRow(data = null) {
+    const customers = loadCustomers();
+    const opts = customers.map(c =>
+        `<option value="${c.id}" ${data && data.customerId === c.id ? 'selected' : ''}>${c.name}</option>`
+    ).join('');
+    const div = document.createElement('div');
+    div.className = 'cs-row';
+    div.innerHTML = `
+        <div class="fg"><label>گاہک</label>
+            <select class="cs-customer" onchange="updateCustomerRate(this);calcSales();saveDayData()">
+                <option value="">-- منتخب کریں --</option>${opts}
+            </select></div>
+        <div class="fg"><label>مقدار (L)</label>
+            <input type="number" class="cs-qty" placeholder="0" step="0.1" value="${data?.qty||''}" oninput="calcSales();saveDayData()"></div>
+        <div class="fg"><label>قیمت (₨/L)</label>
+            <input type="number" class="cs-rate" placeholder="0" step="1" value="${data?.rate||''}" oninput="calcSales();saveDayData()"></div>
+        <div class="fg"><label>رقم <span class="auto-badge">خودکار</span></label>
+            <input type="number" class="cs-amount" readonly value="${data?.amount||''}"></div>
+        <button class="btn btn-danger btn-xs cs-del" style="align-self:flex-end;margin-bottom:2px;"
+            onclick="this.closest('.cs-row').remove();calcSales();saveDayData()">✕</button>`;
+    el('customerSalesList').appendChild(div);
+    calcSales();
+}
+
+function updateCustomerRate(selectEl) {
+    if (!selectEl.value) return;
+    const row    = selectEl.closest('.cs-row');
+    const cust   = loadCustomers().find(c => c.id === parseInt(selectEl.value));
+    const rateEl = row?.querySelector('.cs-rate');
+    if (rateEl && cust && cust.default_rate > 0) {
+        rateEl.value = cust.default_rate;   // always apply saved base price
+    }
+}
+
+function populateCustomerSelects() {
+    const customers = loadCustomers();
+    const opts = customers.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+    qAll('.cs-customer').forEach(sel => {
+        const cur = sel.value;
+        sel.innerHTML = `<option value="">-- منتخب کریں --</option>${opts}`;
+        if (cur) sel.value = cur;
+    });
+}
+
+// ══════════════════════════════════════════════════════════
+// SUPPLIERS
+// ══════════════════════════════════════════════════════════
+function loadSuppliers() {
+    if (!db) return [];
+    const res = db.exec(`SELECT id, name, contact, base_price FROM suppliers ORDER BY name`);
+    if (!res.length) return [];
+    return res[0].values.map(([id, name, contact, base_price]) => ({ id, name, contact, base_price: base_price||0 }));
+}
+
+function renderSuppliersList() {
+    const suppliers = loadSuppliers();
+    const cont = el('suppliersMgmtList');
+    if (!suppliers.length) { cont.innerHTML = '<div class="alert alert-info">کوئی سپلائر نہیں۔ اوپر شامل کریں۔</div>'; return; }
+    cont.innerHTML = suppliers.map(s => `
+        <div class="mgmt-item">
+            <div class="mgmt-item-info">
+                <div class="mgmt-item-name">🧑‍🌾 ${s.name}</div>
+                <div class="mgmt-item-sub">${s.contact ? '📞 '+s.contact+'&nbsp;&nbsp;' : ''}${s.base_price > 0 ? '₨'+s.base_price+'/L' : ''}</div>
+            </div>
+            <div class="mgmt-item-actions">
+                <button class="btn btn-secondary btn-xs" onclick="editSupplier(${s.id})">ترمیم</button>
+                <button class="btn btn-danger btn-xs" onclick="deleteSupplier(${s.id})">حذف</button>
+            </div>
+        </div>`).join('');
+}
+
+function saveSupplierForm() {
+    const name   = el('newSupplierName').value.trim();
+    if (!name) { alert('براہ کرم سپلائر کا نام درج کریں۔'); return; }
+    const contact = el('newSupplierContact').value.trim();
+    const bp      = flt('newSupplierBasePrice');
+    const editId  = parseInt(val('editSupplierId')) || 0;
+
+    if (editId) {
+        db.run(`UPDATE suppliers SET name=?, contact=?, base_price=? WHERE id=?`, [name, contact, bp, editId]);
+    } else {
+        db.run(`INSERT INTO suppliers (name, contact, base_price) VALUES (?,?,?)`, [name, contact, bp]);
+    }
+    saveDB();
+    cancelSupplierEdit();
+    renderSuppliersList();
+    populateSupplierSelects();
+}
+
+function editSupplier(id) {
+    const s = loadSuppliers().find(x => x.id === id);
+    if (!s) return;
+    setVal('editSupplierId',       id);
+    setVal('newSupplierName',      s.name);
+    setVal('newSupplierContact',   s.contact);
+    setVal('newSupplierBasePrice', s.base_price || '');
+    setText('suppFormTitle', '✏️ سپلائر میں ترمیم');
+    setText('suppSaveBtn',   '💾 تبدیلیاں محفوظ کریں');
+    el('suppCancelBtn').style.display = 'inline-block';
+    el('newSupplierName').focus();
+    el('tab-suppliers').querySelector('.card').scrollIntoView({ behavior:'smooth' });
+}
+
+function cancelSupplierEdit() {
+    setVal('editSupplierId','');
+    setVal('newSupplierName',''); setVal('newSupplierContact',''); setVal('newSupplierBasePrice','');
+    setText('suppFormTitle', '➕ نیا سپلائر شامل کریں');
+    setText('suppSaveBtn',   '✚ سپلائر شامل کریں');
+    el('suppCancelBtn').style.display = 'none';
+}
+
+function addSupplier() { saveSupplierForm(); } // legacy alias
+
+function applySupplierBasePrice() {
+    const suppId = parseInt(val('supplierName')) || 0;
+    if (!suppId) return;
+    const s = loadSuppliers().find(x => x.id === suppId);
+    if (s && s.base_price > 0) {
+        setVal('basePrice', s.base_price);
+        cfg.basePrice = s.base_price;
+        autoCalc();
+    }
+}
+
+function deleteSupplier(id) {
+    const pwd = prompt('🔒 پاس ورڈ درج کریں:');
+    if (pwd === null) return;
+    if (pwd !== '462211') { alert('❌ غلط پاس ورڈ۔'); return; }
+    if (!confirm('یہ سپلائر حذف کریں؟')) return;
+    db.run(`DELETE FROM suppliers WHERE id=?`, [id]);
+    saveDB();
+    renderSuppliersList();
+    populateSupplierSelects();
+}
+
+function populateSupplierSelects() {
+    const suppliers = loadSuppliers();
+    const opts = suppliers.map(s => `<option value="${s.id}">${s.name}</option>`).join('');
+    ['supplierName','paySupplierSelect','ledgerSupplierSelect'].forEach(selId => {
+        const sel = el(selId);
+        if (!sel) return;
+        const cur = sel.value;
+        sel.innerHTML = `<option value="">-- منتخب کریں --</option>${opts}`;
+        if (cur) sel.value = cur;
+    });
+}
+
+function addSupplierPayment() {
+    const suppId = parseInt(val('paySupplierSelect')) || 0;
+    const date   = val('paySupplierDate') || todayStr();
+    const amount = flt('paySupplierAmount');
+    if (!suppId) { alert('سپلائر منتخب کریں۔'); return; }
+    if (amount <= 0) { alert('رقم درج کریں۔'); return; }
+    db.run(`INSERT INTO supplier_payments (date,supplier_id,amount,notes) VALUES (?,?,?,?)`,
+        [date, suppId, amount, val('paySupplierNote').trim()]);
+    saveDB();
+    setVal('paySupplierAmount',''); setVal('paySupplierNote','');
+    alert('✅ ادائیگی محفوظ ہو گئی۔');
+    renderSupplierLedger();
+}
+
+function renderSupplierLedger() {
+    const suppId   = parseInt(val('ledgerSupplierSelect')) || 0;
+    const dateFrom = val('ledgerDateFrom');
+    const dateTo   = val('ledgerDateTo');
+    const cont     = el('supplierLedgerContent');
+    if (!suppId) { cont.innerHTML = '<div class="alert alert-info">سپلائر منتخب کریں۔</div>'; return; }
+
+    const suppName = loadSuppliers().find(s => s.id === suppId)?.name || '';
+    const all = getAllData();
+    const deliveries = [];
+    Object.entries(all).forEach(([date, dayData]) => {
+        if (dateFrom && date < dateFrom) return;
+        if (dateTo   && date > dateTo)   return;
+        (dayData.milkEntries||[]).forEach(e => {
+            if (e.supplierId === suppId || e.supplier === suppName)
+                deliveries.push({ date, qty: e.qty, adj: e.adjLiters ?? e.qty, total: e.total, type:'delivery' });
+        });
+    });
+
+    const whereClause = `supplier_id=? ${dateFrom?`AND date>='${dateFrom}'`:''} ${dateTo?`AND date<='${dateTo}'`:''}`;
+    const payRes = db.exec(`SELECT date,amount,notes FROM supplier_payments WHERE ${whereClause} ORDER BY date`, [suppId]);
+    const payments = (payRes.length ? payRes[0].values : []).map(([date,amount,notes])=>({ date,amount,notes,type:'payment' }));
+
+    const rows = [...deliveries, ...payments].sort((a,b)=>a.date.localeCompare(b.date));
+    const totalDel  = deliveries.reduce((a,x)=>a+x.total,0);
+    const totalPaid = payments.reduce((a,x)=>a+x.amount,0);
+    const balance   = totalDel - totalPaid;
+
+    if (!rows.length) { cont.innerHTML = '<div class="alert alert-warn">اس مدت میں کوئی ریکارڈ نہیں۔</div>'; return; }
+
+    cont.innerHTML = `
+        <div class="balance-box">
+            <span>کل آمد: <span class="bval">₨${totalDel.toFixed(0)}</span></span>
+            <span>کل ادائیگی: <span class="bval">₨${totalPaid.toFixed(0)}</span></span>
+            <span>باقی: <span class="bval ${balance>0?'red':''}">${balance>0?'₨'+balance.toFixed(0)+' واجب':'✅ صاف'}</span></span>
+        </div>
+        <table class="ledger-table">
+            <thead><tr><th>تاریخ</th><th>قسم</th><th>تفصیل</th><th>رقم</th></tr></thead>
+            <tbody>${rows.map(r => r.type==='delivery'
+                ? `<tr class="ldr-delivery"><td>${r.date}</td><td>آمد</td><td>${r.qty}L (13TS: ${r.adj}L)</td><td>₨${r.total.toFixed(0)}</td></tr>`
+                : `<tr class="ldr-payment"><td>${r.date}</td><td>ادائیگی</td><td>${r.notes||'—'}</td><td style="color:#2e7d32;">₨${r.amount.toFixed(0)}</td></tr>`
+            ).join('')}</tbody>
+            <tfoot><tr><td colspan="3" style="text-align:right;font-weight:800;">بقایا رقم</td>
+                <td style="font-weight:800;color:${balance>0?'#c62828':'#2e7d32'};">₨${Math.abs(balance).toFixed(0)}</td></tr></tfoot>
+        </table>`;
+}
+
+// ══════════════════════════════════════════════════════════
+// CUSTOMERS
+// ══════════════════════════════════════════════════════════
+function loadCustomers() {
+    if (!db) return [];
+    const res = db.exec(`SELECT id,name,contact,type,default_rate FROM customers ORDER BY name`);
+    if (!res.length) return [];
+    return res[0].values.map(([id,name,contact,type,default_rate])=>({ id,name,contact,type,default_rate }));
+}
+
+function renderCustomersList() {
+    const customers = loadCustomers();
+    const cont = el('customersMgmtList');
+    if (!customers.length) { cont.innerHTML = '<div class="alert alert-info">کوئی گاہک نہیں۔ اوپر شامل کریں۔</div>'; return; }
+    cont.innerHTML = customers.map(c => `
+        <div class="mgmt-item">
+            <div class="mgmt-item-info">
+                <div class="mgmt-item-name">👤 ${c.name}
+                    <span class="${c.type==='subshop'?'badge-subshop':'badge-retail'}">${c.type==='subshop'?'ذیلی دکان':'ریٹیل'}</span>
+                </div>
+                <div class="mgmt-item-sub">${c.contact?'📞 '+c.contact+'&nbsp;&nbsp;':''}${c.default_rate>0?'₨'+c.default_rate+'/L':''}</div>
+            </div>
+            <div class="mgmt-item-actions">
+                <button class="btn btn-secondary btn-xs" onclick="editCustomer(${c.id})">ترمیم</button>
+                <button class="btn btn-danger btn-xs" onclick="deleteCustomer(${c.id})">حذف</button>
+            </div>
+        </div>`).join('');
+}
+
+function saveCustomerForm() {
+    const name    = el('newCustomerName').value.trim();
+    if (!name) { alert('براہ کرم گاہک کا نام درج کریں۔'); return; }
+    const contact = el('newCustomerContact').value.trim();
+    const type    = val('newCustomerType') || 'retail';
+    const rate    = flt('newCustomerRate');
+    const editId  = parseInt(val('editCustomerId')) || 0;
+
+    if (editId) {
+        db.run(`UPDATE customers SET name=?, contact=?, type=?, default_rate=? WHERE id=?`,
+            [name, contact, type, rate, editId]);
+    } else {
+        db.run(`INSERT INTO customers (name,contact,type,default_rate) VALUES (?,?,?,?)`,
+            [name, contact, type, rate]);
+    }
+    saveDB();
+    cancelCustomerEdit();
+    renderCustomersList();
+    populateSubshopSelect();
+    populateCustomerSelects();
+}
+
+function editCustomer(id) {
+    const c = loadCustomers().find(x => x.id === id);
+    if (!c) return;
+    setVal('editCustomerId',    id);
+    setVal('newCustomerName',   c.name);
+    setVal('newCustomerContact',c.contact);
+    el('newCustomerType').value = c.type;
+    setVal('newCustomerRate',   c.default_rate);
+    setText('custFormTitle', '✏️ گاہک میں ترمیم');
+    setText('custSaveBtn',   '💾 تبدیلیاں محفوظ کریں');
+    el('custCancelBtn').style.display = 'inline-block';
+    el('newCustomerName').focus();
+    el('tab-customers').querySelector('.card').scrollIntoView({ behavior:'smooth' });
+}
+
+function cancelCustomerEdit() {
+    setVal('editCustomerId','');
+    setVal('newCustomerName',''); setVal('newCustomerContact',''); setVal('newCustomerRate','');
+    el('newCustomerType').value = 'retail';
+    setText('custFormTitle', '➕ نیا گاہک شامل کریں');
+    setText('custSaveBtn',   '✚ گاہک شامل کریں');
+    el('custCancelBtn').style.display = 'none';
+}
+
+function addCustomer() { saveCustomerForm(); } // legacy alias
+
+function deleteCustomer(id) {
+    const pwd = prompt('🔒 پاس ورڈ درج کریں:');
+    if (pwd === null) return;
+    if (pwd !== '462211') { alert('❌ غلط پاس ورڈ۔'); return; }
+    if (!confirm('یہ گاہک حذف کریں؟')) return;
+    db.run(`DELETE FROM customers WHERE id=?`, [id]);
+    saveDB();
+    renderCustomersList();
+    populateSubshopSelect();
+}
+
+// ══════════════════════════════════════════════════════════
+// SUB-SHOPS
+// ══════════════════════════════════════════════════════════
+function populateSubshopSelect() {
+    const subs = loadCustomers().filter(c => c.type === 'subshop');
+    const sel  = el('subshopSelect');
+    if (!sel) return;
+    const cur = sel.value;
+    sel.innerHTML = `<option value="">-- دکان منتخب کریں --</option>` +
+        subs.map(s => `<option value="${s.id}">${s.name}</option>`).join('');
+    if (cur) sel.value = cur;
+}
+
+function loadSubshopUI() {
+    const shopId = parseInt(val('subshopSelect')) || 0;
+    const date   = val('subshopDate') || todayStr();
+    const sec    = el('subshopFormSection');
+    if (!shopId) { if (sec) sec.style.display='none'; return; }
+    if (sec) sec.style.display = 'block';
+
+    const res = db.exec(`SELECT opening_stock,milk_received,milk_sold,milk_rate,dahi_milk_liters,dahi_kg,dahi_rate,purchase_price
+        FROM subshop_records WHERE date=? AND shop_id=?`, [date, shopId]);
+    if (res.length && res[0].values.length) {
+        const [op,rec,sold,rate,dMilk,dKg,dRate,pp] = res[0].values[0];
+        setVal('ssOpeningStock', op||''); setVal('ssMilkReceived',rec||'');
+        setVal('ssMilkSold',sold||''); setVal('ssMilkRate',rate||'');
+        setVal('ssDahiMilkUsed',dMilk||''); setVal('ssDahiKg',dKg||''); setVal('ssDahiRate',dRate||'');
+        setVal('ssPurchasePrice', pp||'');
+    } else {
+        const prev = new Date(date+'T00:00:00'); prev.setDate(prev.getDate()-1);
+        const prevStr = prev.toISOString().slice(0,10);
+        const prevRes = db.exec(`SELECT opening_stock,milk_received,milk_sold,dahi_milk_liters
+            FROM subshop_records WHERE date=? AND shop_id=?`, [prevStr, shopId]);
+        let prevClosing = 0;
+        if (prevRes.length && prevRes[0].values.length) {
+            const [pOp,pRec,pSold,pDahi] = prevRes[0].values[0];
+            prevClosing = (pOp||0)+(pRec||0)-(pSold||0)-(pDahi||0);
+        }
+        setVal('ssOpeningStock', prevClosing>0 ? prevClosing.toFixed(1) : '');
+        ['ssMilkReceived','ssMilkSold','ssMilkRate','ssDahiMilkUsed','ssDahiKg','ssDahiRate','ssPurchasePrice'].forEach(id=>setVal(id,''));
+        // Auto-fill purchase price from parent's customer sales for this sub-shop on this date
+        try {
+            const shopSel = el('subshopSelect');
+            const shopName = shopSel?.options[shopSel.selectedIndex]?.text || '';
+            if (shopName) {
+                const dayRes = db.exec(`SELECT data FROM day_data WHERE date=?`, [date]);
+                if (dayRes.length && dayRes[0].values.length) {
+                    const dayData = JSON.parse(dayRes[0].values[0][0]);
+                    const custSales = dayData?.sales?.customerSales || [];
+                    // Find a customer sale whose name matches this sub-shop name (case-insensitive)
+                    const match = custSales.find(cs =>
+                        cs.name && cs.name.trim().toLowerCase() === shopName.trim().toLowerCase()
+                    );
+                    if (match && match.rate > 0) {
+                        setVal('ssPurchasePrice', match.rate);
+                    }
+                }
+            }
+        } catch(e) {}
+    }
+    calcSubshop();
+}
+
+function calcSubshop() {
+    const op    = flt('ssOpeningStock'), rec  = flt('ssMilkReceived');
+    const sold  = flt('ssMilkSold'),     rate = flt('ssMilkRate');
+    const dMilk = flt('ssDahiMilkUsed'), dKg  = flt('ssDahiKg'), dRate = flt('ssDahiRate');
+    const purchasePrice = flt('ssPurchasePrice');
+    const closing = op + rec - sold - dMilk;
+    setVal('ssClosingStock', closing.toFixed(1));
+    setText('ss-d-opening',  op.toFixed(1)+' L');
+    setText('ss-d-received', rec.toFixed(1)+' L');
+    setText('ss-d-sold',     sold.toFixed(1)+' L');
+    setText('ss-d-dahi',     dMilk.toFixed(1)+' L');
+    setText('ss-d-closing',  closing.toFixed(1)+' L');
+    const milkInc  = sold * rate;
+    const dahiInc  = dKg * dRate;
+    const totalInc = milkInc + dahiInc;
+    setText('ss-d-milkinc', '₨'+milkInc.toFixed(0));
+    setText('ss-d-dahiinc', '₨'+dahiInc.toFixed(0));
+    setText('ss-d-total',   '₨'+totalInc.toFixed(0));
+    // Read other expenses (کرایہ، بجلی وغیرہ) from main day_data for this date
+    let shopOtherExp = 0;
+    try {
+        const date = val('subshopDate') || todayStr();
+        const dayRes = db.exec(`SELECT data FROM day_data WHERE date=?`, [date]);
+        if (dayRes.length && dayRes[0].values.length) {
+            const e = JSON.parse(dayRes[0].values[0][0]).expenses || {};
+            shopOtherExp = (e.rent||0)+(e.electricity||0)+(e.bags||0)+
+                           (e.company||0)+(e.jhangOut||0)+(e.gas||0)+(e.committee||0)+
+                           (e.repairHappened?(e.repair||0):0)+
+                           (e.otherExpenses||[]).reduce((a,x)=>a+(x.amount||0),0);
+        }
+    } catch(err) {}
+    const purchaseCost = rec * purchasePrice;
+    const profit = totalInc - purchaseCost - shopOtherExp;
+    setText('ss-d-cost',    '₨'+purchaseCost.toFixed(0));
+    setText('ss-d-shopexp', '₨'+shopOtherExp.toFixed(0));
+    const profEl = el('ss-d-profit');
+    if (profEl) {
+        profEl.textContent = (profit >= 0 ? '₨' : '- ₨') + Math.abs(profit).toFixed(0);
+        profEl.style.color = profit >= 0 ? '#2e7d32' : '#c62828';
+    }
+}
+
+function saveSubshopRecord() {
+    const shopId = parseInt(val('subshopSelect')) || 0;
+    const date   = val('subshopDate') || todayStr();
+    if (!shopId) { alert('دکان منتخب کریں۔'); return; }
+    const shopName = el('subshopSelect').options[el('subshopSelect').selectedIndex]?.text || '';
+    db.run(`INSERT OR REPLACE INTO subshop_records
+        (date,shop_id,shop_name,opening_stock,milk_received,milk_sold,milk_rate,dahi_milk_liters,dahi_kg,dahi_rate,purchase_price)
+        VALUES (?,?,?,?,?,?,?,?,?,?,?)`,
+        [date, shopId, shopName,
+         flt('ssOpeningStock'), flt('ssMilkReceived'), flt('ssMilkSold'), flt('ssMilkRate'),
+         flt('ssDahiMilkUsed'), flt('ssDahiKg'), flt('ssDahiRate'), flt('ssPurchasePrice')]);
+    saveDB();
+    alert('✅ ذیلی دکان ریکارڈ محفوظ ہو گیا۔');
+}
+
+// ══════════════════════════════════════════════════════════
+// INIT
+// ══════════════════════════════════════════════════════════
+async function init() {
+    await initDB();
+    cfg = loadCfg();
+
+    // Date picker
+    const dateEl = el('currentDate');
+    dateEl.value = currentDate;
+    dateEl.max   = todayStr();
+    dateEl.onchange = () => {
+        saveDayData(); // save current before switching
+        currentDate = dateEl.value;
+        loadDayIntoUI(currentDate);
+        if (activeTab() === 'report') buildReport(currentDate, 'reportContent');
+    };
+
+    applySettingsToUI();
+    setVal('tsStandard', cfg.tsStandard);
+    setVal('basePrice',  cfg.basePrice);
+
+    // Auto-populate opening stock from yesterday's closing
+    const todayData = getDayData(currentDate);
+    if (!todayData.openingStock) {
+        const yd = new Date(); yd.setDate(yd.getDate()-1);
+        const yStr = yd.toISOString().slice(0,10);
+        const hasYesterday = db.exec(`SELECT 1 FROM day_data WHERE date = ?`, [yStr]);
+        if (hasYesterday.length && hasYesterday[0].values.length) {
+            const yr = computeDay(yStr);
+            if (yr.closing > 0) {
+                todayData.openingStock = yr.closing;
+                db.run(`INSERT OR REPLACE INTO day_data (date, data) VALUES (?, ?)`, [currentDate, JSON.stringify({ ...emptyDay(), ...todayData })]);
+                saveDB();
+            }
+        }
+    }
+
+    populateSupplierSelects();
+    populateCustomerSelects();
+    populateSubshopSelect();
+    const ssDateEl = el('subshopDate');
+    if (ssDateEl) ssDateEl.value = todayStr();
+    const payDateEl = el('paySupplierDate');
+    if (payDateEl) payDateEl.value = todayStr();
+    loadDayIntoUI(currentDate);
+    updateDashboard();
+}
+
+document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
